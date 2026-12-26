@@ -23,8 +23,8 @@
 
   var KINDS = {
     ko:      { label: '한글 서명',   sample: '김민수',     hint: '붓글씨·펜글씨 등 한글 8가지 손글씨 스타일이에요.' },
-    en:      { label: '영문 필기체', sample: 'Minsoo Kim', hint: '캘리그라피·필기체 등 영문 8가지 스타일이에요. 이름이나 닉네임을 넣어 보세요.' },
-    initial: { label: '이니셜·심플', sample: 'MS',         hint: '영문 이니셜(예: MS)이나 짧은 닉네임에 어울리는 8가지 스타일이에요.' }
+    en:      { label: '영문 필기체', sample: 'Minsoo Kim', hint: '캘리그라피·필기체 등 영문 8가지 스타일이에요. 한글 이름을 넣으시면 영문으로 자동 변환해 드려요! (다른 스펠링은 직접 영어로 입력 가능)' },
+    initial: { label: '이니셜·심플', sample: 'MS',         hint: '영문 이니셜(예: MS)이나 짧은 닉네임에 어울리는 8가지 스타일이에요. 한글 이름을 넣으시면 영문으로 자동 변환해 드려요! (다른 스펠링은 직접 영어로 입력 가능)' }
   };
 
   /* weight: 폰트 굵기(로드된 굵기만 사용) · italic: 기울임 폰트 여부
@@ -142,9 +142,120 @@
     return STYLES.filter(function (s) { return s.kind === kind; });
   }
   function currentStyle() { return findStyle(state.styleId); }
+
+  /* ── 4-1. 한글 → 영문 로마자 · 이니셜 자동 변환 ─────── */
+
+  /* 대표 성씨 관용 표기 (국어의 로마자 표기법 관용을 반영) */
+  var SURNAMES = {
+    '김': 'Kim', '이': 'Lee', '박': 'Park', '최': 'Choi', '정': 'Jung', '강': 'Kang',
+    '조': 'Cho', '윤': 'Yoon', '장': 'Jang', '임': 'Lim', '한': 'Han', '오': 'Oh',
+    '서': 'Seo', '신': 'Shin', '권': 'Kwon', '황': 'Hwang', '안': 'Ahn', '송': 'Song',
+    '류': 'Ryu', '유': 'Yoo', '홍': 'Hong', '전': 'Jeon', '고': 'Ko', '문': 'Moon',
+    '양': 'Yang', '손': 'Son', '배': 'Bae', '백': 'Baek', '허': 'Heo', '남': 'Nam',
+    '심': 'Shim', '노': 'Noh', '하': 'Ha', '곽': 'Kwak', '성': 'Seong', '차': 'Cha',
+    '주': 'Joo', '우': 'Woo', '구': 'Koo', '민': 'Min', '진': 'Jin', '나': 'Na',
+    '지': 'Ji', '엄': 'Eom', '채': 'Chae', '원': 'Won', '천': 'Chun', '방': 'Bang',
+    '공': 'Kong', '현': 'Hyun', '함': 'Ham', '변': 'Byun', '염': 'Yeom', '여': 'Yeo',
+    '추': 'Chu', '도': 'Do', '소': 'So', '석': 'Seok', '선': 'Seon', '설': 'Seol',
+    '마': 'Ma', '길': 'Gil', '연': 'Yeon', '위': 'Wi', '표': 'Pyo', '명': 'Myung',
+    '기': 'Ki', '반': 'Ban', '왕': 'Wang', '금': 'Geum', '옥': 'Ok', '육': 'Yook',
+    '인': 'In', '맹': 'Maeng', '탁': 'Tak', '국': 'Kook', '어': 'Eo', '은': 'Eun',
+    '편': 'Pyun', '용': 'Yong', '예': 'Ye', '경': 'Kyung', '복': 'Bok', '계': 'Kye',
+    '피': 'Pi', '두': 'Doo', '감': 'Kam', '제': 'Je'
+  };
+  var COMPOUND_SURNAMES = {
+    '남궁': 'Namgung', '황보': 'Hwangbo', '제갈': 'Jegal', '사공': 'Sagong',
+    '선우': 'Sunwoo', '서문': 'Seomun', '독고': 'Dokgo', '동방': 'Dongbang'
+  };
+
+  /* 국어의 로마자 표기법 — 초성 19 / 중성 21 / 종성 28 */
+  var CHO_RR  = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  var JUNG_RR = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  var JONG_RR = ['','k','k','ks','n','nj','nh','t','l','k','lm','lb','ls','lt','lp','lh','m','p','bs','t','t','ng','t','t','k','t','p','t'];
+
+  var HANGUL_SYL_RE = /[가-힣]/;
+  var HANGUL_ANY_RE = /[가-힣ㄱ-ㅎㅏ-ㅣ]/;
+
+  function syllableRR(ch) {
+    var c = ch.charCodeAt(0);
+    if (c < 0xAC00 || c > 0xD7A3) return ch;
+    var n = c - 0xAC00;
+    return CHO_RR[Math.floor(n / 588)] + JUNG_RR[Math.floor((n % 588) / 28)] + JONG_RR[n % 28];
+  }
+
+  function romanizeWord(word) {
+    var out = '';
+    for (var i = 0; i < word.length; i++) out += syllableRR(word.charAt(i));
+    return out;
+  }
+
+  function capFirst(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+  }
+
+  /* "김창민" · "김 창민" → 성(관용 표기) + 이름(로마자) 분리 */
+  function splitKoreanName(raw) {
+    var joined = raw.replace(/\s+/g, '');
+    if (!joined) return null;
+    if (joined.length === 1) return { surname: '', given: joined };
+    if (joined.length >= 3 && COMPOUND_SURNAMES[joined.slice(0, 2)]) {
+      return { surname: joined.slice(0, 2), given: joined.slice(2) };
+    }
+    return { surname: joined.charAt(0), given: joined.slice(1) };
+  }
+
+  /**
+   * 한글 이름 → 영문 로마자 (이름 먼저 + 성, 예: 김창민 → "Changmin Kim")
+   * 이미 영문인 입력은 그대로 돌려준다.
+   */
+  function toEnglishName(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (!HANGUL_SYL_RE.test(s)) return s;   /* 이미 영문(또는 한글 음절 없음) → 그대로 */
+    if (!/^[가-힣\s]+$/.test(s)) {
+      /* 한글·영문이 섞인 입력은 한글 부분만 음절별로 변환 */
+      return s.replace(/[가-힣]+/g, function (w) { return capFirst(romanizeWord(w)); });
+    }
+    var parts = splitKoreanName(s);
+    if (!parts) return s;
+    var givenEn = capFirst(romanizeWord(parts.given));
+    if (!parts.surname) return givenEn || s;
+    var surEn = SURNAMES[parts.surname] || capFirst(romanizeWord(parts.surname));
+    return givenEn ? (givenEn + ' ' + surEn) : surEn;
+  }
+
+  /**
+   * 한글 이름 → 이니셜 (이름 글자마다 첫 글자, 예: 김창민 → "CM", 김민수 → "MS")
+   * 이미 영문인 입력은 그대로 돌려준다.
+   */
+  function toInitials(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (!HANGUL_SYL_RE.test(s)) return s;
+    var syls = s.replace(/[^가-힣]/g, '');
+    var parts = splitKoreanName(syls);
+    if (!parts) return s;
+    var src = parts.given || parts.surname;
+    var out = '';
+    for (var i = 0; i < src.length; i++) {
+      var r = syllableRR(src.charAt(i));
+      if (r) out += r.charAt(0).toUpperCase();
+    }
+    return out || s;
+  }
+
+  /** 탭(kind)에 맞게 화면에 그릴 텍스트를 돌려준다. 입력칸의 원래 값(state.name)은 건드리지 않는다. */
+  function textForKind(name, kind) {
+    var nm = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!nm) return KINDS[kind].sample;
+    if (!HANGUL_SYL_RE.test(nm)) return nm;   /* 영문·숫자 등은 깨지지 않게 그대로 */
+    if (kind === 'en') return toEnglishName(nm) || nm;
+    if (kind === 'initial') return toInitials(nm) || nm;
+    return nm;                                 /* 한글 서명 탭 → 원래 한글 그대로 */
+  }
+
   function currentText() {
-    var nm = state.name.replace(/\s+/g, ' ').trim();
-    return nm || KINDS[state.kind].sample;
+    return textForKind(state.name, state.kind);
   }
   function fontSpec(s, size) {
     return (s.italic ? 'italic ' : '') + s.weight + ' ' + size + 'px "' + s.font + '", ' + FALLBACK[s.kind];
@@ -525,14 +636,15 @@
 
   function updateHints() {
     var t = state.name.trim();
-    var hasHangul = /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(t);
+    var hasHangul = HANGUL_ANY_RE.test(t);
     var hasLatin = /[A-Za-z]/.test(t);
     var msg = KINDS[state.kind].hint;
     var warn = false;
     if (t) {
-      if (state.kind !== 'ko' && hasHangul) {
-        msg = '한글 이름은 ‘한글 서명’ 탭에서 가장 예쁘게 나와요. (지금은 대체 글꼴로 보여요)';
-        warn = true;
+      if (state.kind !== 'ko' && HANGUL_SYL_RE.test(t)) {
+        /* 한글 이름 → 영문/이니셜 자동 변환 안내 */
+        var conv = currentText();
+        msg = '한글 이름을 ' + (state.kind === 'initial' ? '이니셜 ' : '영문 ') + '“' + conv + '”(으)로 자동 변환했어요! 다른 스펠링은 직접 영어로 입력할 수 있어요.';
       } else if (state.kind === 'ko' && hasLatin && !hasHangul) {
         msg = '영문 이름은 ‘영문 필기체’ 탭이 더 잘 어울려요.';
         warn = true;
@@ -712,8 +824,9 @@
   }
 
   function signFileName() {
-    var nm = state.name.replace(/\s+/g, ' ').trim();
-    if (!nm) return 'doyulfather-sign-sample.png';
+    var raw = state.name.replace(/\s+/g, ' ').trim();
+    if (!raw) return 'doyulfather-sign-sample.png';
+    var nm = currentText();   /* 탭에 맞게 변환된 이름(영문·이니셜 포함)으로 파일명 생성 */
     var safe = nm.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '-');
     return 'doyulfather-sign-' + safe + '.png';
   }
