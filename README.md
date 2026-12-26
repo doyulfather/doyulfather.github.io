@@ -13,7 +13,6 @@
 | ✍️ 무료 서명 맛보기·연습기 | https://doyulfather.github.io/sign/ | 이름 넣고 8가지 서명 시안(한글·영문·이니셜) · 잉크 색·기울기·굵기·밑줄 꾸미기 · 따라쓰기 연습 패드 · PNG 저장 (무료) |
 | 🎬 YouTube | https://www.youtube.com/@DoyulFather | 감동 스토리 · 조선팝/찬양 · 성경 퀴즈 |
 | 🎮 무료 웹게임 | https://doyulfather.github.io/bible-speed-ox/ | 1초 컷! 스피드 성경 OX 웹게임 (100문항 · 한/영 지원) |
-| 📱 Instagram | https://www.instagram.com/doyulfather.official/ | 매일 1분 힐링 릴스 |
 | 📖 크몽 (판매 중) | https://kmong.com/gig/943237 | 하루 3분 지친 마음을 살리는 30일 말씀 묵상집 (#943237, 10,000원, 37페이지 PDF) |
 | 🛍️ 크몽 (판매 중) | https://kmong.com/gig/967505 | 생일·기념일·매장 맞춤 로고송 & 축가 제작 (#967505, 오픈 특가 10,000원~ 선착순 5건) |
 | 🎥 크몽 (판매 중) | https://kmong.com/gig/977071 | 촬영 없는 AI 쇼츠·릴스 제작 대행 (#977071, 오픈 특가 19,000원~ 선착순 5건 · 3편 59,000원 · 5편 109,000원) |
