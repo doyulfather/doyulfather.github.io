@@ -562,7 +562,7 @@
     var b = document.createElement('b');
     b.textContent = label;
     ctaTitle.appendChild(b);
-    ctaTitle.appendChild(document.createTextNode(' 이름 넣은 15초 맞춤 노래 어때요?'));
+    ctaTitle.appendChild(document.createTextNode(' 이름 넣은 1분 맞춤 노래 어때요?'));
   }
 
   /* ── 10. 토스트 / 모달 ─────────────────────────────── */
