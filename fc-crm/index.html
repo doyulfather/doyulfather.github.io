@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보험설계사 고객관리 · 상령일 D-Day · 1초 문자 템플릿 | 도율파더 FC 고객케어</title>
+<meta name="description" content="보험설계사 전용 무료 고객관리 도구. 생년월일만 입력하면 상령일·만나이·생일 D-Day, 갱신/만기 D-Day가 자동 계산되고, 상황 7종 × 말투 3종 21개 맞춤 문자 템플릿을 1초 만에 완성합니다. 고객 데이터는 내 브라우저에만 저장(외부 전송 0건).">
+<meta name="keywords" content="보험설계사 고객관리, 상령일 계산, 상령일 D-Day, 갱신일 관리, 생일 관리, 보험설계사 문자 템플릿, 고객관리 엑셀, FC 고객케어">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E1B33">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://doyulfather.github.io/fc-crm/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1B33'/%3E%3Cpath d='M32 12l16 6v12c0 10-7 17-16 22-9-5-16-12-16-22V18z' fill='%23D9B24C'/%3E%3Cpath d='M24 32l6 6 11-12' stroke='%230E1B33' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도율파더 FC 고객케어">
+<meta property="og:title" content="보험설계사 고객관리 · 상령일 D-Day · 1초 문자 템플릿 | 도율파더 FC 고객케어">
+<meta property="og:description" content="상령일·갱신/만기·생일 D-Day 자동 계산 + 21개 맞춤 문자 템플릿. 고객 데이터는 내 브라우저에만 저장(외부 전송 0건)되는 무료 웹 도구.">
+<meta property="og:url" content="https://doyulfather.github.io/fc-crm/">
+<meta property="og:image" content="https://doyulfather.github.io/og-image.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보험설계사 고객관리 · 상령일 D-Day · 1초 문자 템플릿">
+<meta name="twitter:description" content="상령일·갱신/만기·생일 D-Day 자동 계산 + 21개 맞춤 문자 템플릿. 외부 전송 0건, 내 브라우저에만 저장.">
+<meta name="twitter:image" content="https://doyulfather.github.io/og-image.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "도율파더 FC 고객케어",
+      "url": "https://doyulfather.github.io/fc-crm/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "웹 브라우저 (PC · 모바일)",
+      "inLanguage": "ko",
+      "description": "보험설계사 전용 고객관리 도구. 상령일·갱신/만기·생일 D-Day 자동 계산과 상황 7종 × 말투 3종의 맞춤 문자 템플릿을 제공합니다. 고객 데이터는 브라우저에만 저장되며 외부로 전송되지 않습니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "상령일(보험나이 기준일)은 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "생일 6개월 전 날짜를 상령일로 계산합니다. 예를 들어 생일이 7월 18일이면 상령일은 1월 18일입니다. 2월 29일생이나 8월 31일생처럼 6개월 전 같은 날짜가 없는 경우에는 그 달의 마지막 날(2월 28일·29일)로 자동 보정합니다. 엑셀 EDATE 함수와 같은 방식입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고객 정보는 어디에 저장되나요? 안전한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "모든 고객 정보는 지금 사용 중인 브라우저의 localStorage에만 저장됩니다. 서버나 클라우드로 전송하는 기능은 전혀 없습니다(외부 전송 0건). 브라우저 데이터 삭제, 기기 변경, 시크릿 모드에서는 사라지므로 CSV 내보내기나 JSON 백업으로 수시로 보관하시고, 공용 PC에서는 사용 후 전체 데이터 초기화로 지워 주세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "아이폰·갤럭시에서도 쓸 수 있나요? 문자 앱 연동은 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "휴대폰 브라우저(사파리·크롬)에서도 그대로 작동합니다. 문자 앱 열기를 누르면 기기의 문자 앱이 열리고 연락처와 문구가 자동으로 입력됩니다. 다만 기기와 브라우저마다 저장 공간이 따로라서 PC에서 입력한 고객은 CSV나 JSON으로 내보내 휴대폰에서 불러오면 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "무료 웹 도구와 엑셀(.xlsx) 템플릿은 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "웹 도구는 설치 없이 브라우저에서 바로 쓰는 무료 도구입니다. 엑셀 템플릿은 엑셀에서 열어 쓰는 4시트(.xlsx) 파일로, 고객관리표 110행, 자동 계산 수식, 조건부 서식, 대시보드 차트, 21개 문자 템플릿이 들어 있습니다. 오프라인 엑셀에서 관리하고 싶은 분께 맞습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "보험업법·개인정보 관련해 주의할 점이 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 일정 관리와 안부·안내 문자 초안 작성을 돕는 도구입니다. 특정 상품 권유, 수익·보장 약속, 과장 광고 문구는 넣지 않았습니다. 실제 문자 발송 전에는 내용을 꼭 확인해 주시고, 고객 정보 수집·이용 시에는 개인정보보호법과 소속 회사 규정을 지켜 주세요. 발송에 대한 책임은 발송자에게 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --navy-950:#0A1428; --navy-900:#0E1B33; --navy-800:#14264A; --navy-700:#1C3560;
+  --ink:#16233D; --text:#1B2A45; --muted:#5E6E88; --faint:#8B99AE;
+  --bg:#F1F5FA; --card:#FFFFFF; --line:#DCE4F0; --line-soft:#E8EEF6;
+  --gold:#C79A2B; --gold-strong:#A67B12; --gold-soft:#FCF4DB; --gold-line:#EAD9A2;
+  --emerald:#0E8C6C; --emerald-soft:#E2F4EE;
+  --red:#C6453F; --red-soft:#FCEAE8;
+  --sky:#2A6FB8; --sky-soft:#E8F1FB;
+  --amber:#C1761A; --amber-soft:#FDF1DF;
+  --pink:#B24A75; --pink-soft:#FBEAF1;
+  --radius:18px;
+  --shadow:0 6px 24px rgba(15,32,64,.07);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Pretendard','Pretendard Variable','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:17px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.wrap{width:100%; max-width:1240px; margin:0 auto; padding:0 20px}
+
+/* ---------- header ---------- */
+.top{
+  background:radial-gradient(1100px 420px at 88% -30%, #27497f 0%, rgba(39,73,127,0) 62%), linear-gradient(135deg,#0B1730 0%, #11284F 58%, #173466 100%);
+  color:#fff; padding:20px 0 0; border-bottom:1px solid rgba(255,255,255,.08);
+}
+.top-inner{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding-bottom:16px}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.brand-mark{width:46px; height:46px; border-radius:14px; flex:none; background:linear-gradient(160deg,#EBCB6B,#B08415); display:grid; place-items:center; box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 6px 14px rgba(0,0,0,.25)}
+.brand-name{font-size:20px; font-weight:800; letter-spacing:-.01em; line-height:1.2}
+.brand-name span{color:#F3D277; font-weight:700}
+.brand-sub{font-size:13px; color:#B9C8E2; margin-top:3px}
+.top-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.secure-badge{display:inline-flex; align-items:center; gap:6px; background:rgba(14,140,108,.22); border:1px solid rgba(120,220,190,.45); color:#C9F3E4; font-size:13.5px; font-weight:700; padding:8px 13px; border-radius:999px; line-height:1.3}
+.btn-ghost-light{background:rgba(255,255,255,.09); border:1.5px solid rgba(255,255,255,.3); color:#fff; border-radius:12px; padding:10px 14px; font-size:14.5px; font-weight:800; min-height:44px}
+.tabs{display:flex; gap:6px; margin-top:2px}
+.tab{appearance:none; border:0; background:transparent; color:#B9C8E2; font-size:16px; font-weight:800; padding:13px 18px; border-radius:14px 14px 0 0; min-height:48px; position:relative; top:1px}
+.tab.is-active{background:var(--bg); color:var(--navy-900)}
+
+/* ---------- hero ---------- */
+.main{padding-bottom:30px}
+.hero{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; padding:28px 0 6px; flex-wrap:wrap}
+.hero-date{display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:800; color:var(--gold-strong); background:var(--gold-soft); border:1px solid var(--gold-line); padding:5px 12px; border-radius:999px}
+.hero h1{margin:10px 0 6px; font-size:29px; font-weight:900; letter-spacing:-.02em; color:var(--navy-900); line-height:1.25}
+.hero-sub{margin:0; color:var(--muted); font-size:15.5px; max-width:640px}
+.hero-stat{background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:12px 20px; text-align:center; box-shadow:var(--shadow); min-width:150px}
+.hs-num{font-size:36px; font-weight:900; color:var(--navy-900); line-height:1.05; font-variant-numeric:tabular-nums}
+.hs-label{font-size:13px; font-weight:800; color:var(--muted); margin-top:2px}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 22px}
+.kpi{display:flex; align-items:center; gap:12px; text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:var(--radius); padding:15px 15px; box-shadow:var(--shadow); position:relative; min-height:98px; transition:transform .12s, border-color .12s, box-shadow .12s; color:var(--text)}
+.kpi:hover{transform:translateY(-2px); border-color:#B9C7DE}
+.kpi.is-active{border-color:var(--gold); box-shadow:0 0 0 3px rgba(199,154,43,.24), var(--shadow)}
+.kpi-ico{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:23px; flex:none}
+.kpi-age .kpi-ico{background:var(--amber-soft)}
+.kpi-renew .kpi-ico{background:var(--red-soft)}
+.kpi-birth .kpi-ico{background:var(--pink-soft)}
+.kpi-contact .kpi-ico{background:var(--sky-soft)}
+.kpi-body{display:flex; flex-direction:column; min-width:0}
+.kpi-num{font-size:32px; font-weight:900; line-height:1.05; color:var(--navy-900); font-variant-numeric:tabular-nums}
+.kpi-label{font-size:14.5px; font-weight:800; color:var(--ink); margin-top:2px}
+.kpi-sub{font-size:12.5px; color:var(--muted); margin-top:2px}
+.kpi-arrow{margin-left:auto; color:var(--faint); font-size:18px; font-weight:900}
+
+/* ---------- cards & sections ---------- */
+.card{background:#fff; border:1.5px solid var(--line); border-radius:22px; box-shadow:var(--shadow); padding:20px; margin-bottom:20px}
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.sec-title{font-size:20px; font-weight:900; margin:0; color:var(--navy-900); letter-spacing:-.01em}
+.sec-count{font-size:14px; font-weight:700; color:var(--muted)}
+
+.toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px}
+.search{position:relative; flex:1 1 250px; min-width:0}
+.search input{width:100%; height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 14px 0 42px; font-size:16px; background:#FAFCFF; color:var(--text); outline:none}
+.search input:focus{border-color:var(--gold); background:#fff}
+.search .s-ico{position:absolute; left:14px; top:50%; transform:translateY(-50%); font-size:16px; opacity:.6}
+select.sort{height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 12px; font-size:15px; background:#FAFCFF; color:var(--text); min-width:172px; font-weight:700}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.chip{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:14.5px; font-weight:800; color:var(--muted); min-height:42px; display:inline-flex; align-items:center; gap:6px}
+.chip b{font-weight:900; color:var(--navy-800); font-variant-numeric:tabular-nums}
+.chip.is-active{background:var(--navy-800); border-color:var(--navy-800); color:#fff}
+.chip.is-active b{color:#F3D277}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto; border:1px solid var(--line-soft); border-radius:14px}
+table.cust{width:100%; border-collapse:collapse; min-width:1060px}
+table.cust th{background:#F4F7FC; color:#41557A; font-size:13.5px; font-weight:800; text-align:left; padding:12px 12px; border-bottom:1px solid var(--line); white-space:nowrap}
+table.cust td{padding:13px 12px; border-bottom:1px solid var(--line-soft); vertical-align:middle; font-size:15px}
+table.cust tbody tr:last-child td{border-bottom:0}
+table.cust tbody tr:hover{background:#F8FBFF}
+table.cust tbody tr.is-hot{background:#FFFBF0}
+table.cust tbody tr.is-hot:hover{background:#FFF7E4}
+.nm{font-weight:800; font-size:17px; color:var(--navy-900)}
+.nm-line{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.nm-meta{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:5px}
+.gchip{display:inline-block; font-size:12px; font-weight:800; padding:2px 8px; border-radius:999px; line-height:1.4; white-space:nowrap}
+.g-vip{background:linear-gradient(135deg,#F7E3A1,#EBC968); color:#5E4505}
+.g-gen{background:#E3EBF8; color:#254B86}
+.g-fam{background:var(--emerald-soft); color:#0A6B53}
+.g-ji{background:var(--sky-soft); color:#235C99}
+.g-wait{background:#EDF0F5; color:#5B6B84}
+.tchip{font-size:11.5px; color:var(--sky); background:var(--sky-soft); border-radius:6px; padding:1px 6px; font-weight:700; white-space:nowrap}
+.memo-line{font-size:12.5px; color:var(--muted); margin-top:4px; max-width:230px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sample-tag{font-size:10.5px; font-weight:800; color:#8a6d1e; background:#FBF0CF; border:1px solid var(--gold-line); padding:1px 6px; border-radius:6px}
+.dv{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap}
+.sub{font-size:12.5px; color:var(--muted); margin-top:4px; white-space:nowrap}
+.age{font-weight:700; color:#41557A; font-size:12.5px; margin-left:2px}
+.muted{color:var(--faint); font-size:13.5px}
+.pill{display:inline-block; font-size:12.5px; font-weight:800; padding:2px 8px; border-radius:999px; line-height:1.4; white-space:nowrap}
+.p-urg{background:#FDE9E4; color:#B23B2C}
+.p-warn{background:#FDF1DC; color:#9C5E10}
+.p-norm{background:#EAF0F9; color:#41557A}
+.p-over{background:#F1F3F6; color:#7B889B}
+.p-party{background:#FBEAF1; color:#A23D68}
+.status{display:inline-block; font-size:12.5px; font-weight:800; padding:5px 10px; border-radius:999px; white-space:nowrap}
+.st-age{background:#FDF1DC; color:#9C5E10}
+.st-renew{background:#FDE9E4; color:#B23B2C}
+.st-birth{background:#FBEAF1; color:#A23D68}
+.st-contact{background:#E7F0FB; color:#225E9E}
+.st-ok{background:#E3F4EE; color:#0B7258}
+.row-actions{display:flex; gap:6px; align-items:center; flex-wrap:nowrap}
+.row-actions .btn{white-space:nowrap}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:12px; border:1.5px solid transparent; font-weight:800; font-size:15px; padding:12px 16px; min-height:48px; text-decoration:none; line-height:1.2; transition:filter .12s, transform .08s; color:var(--text); background:#fff}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+.btn-sm{padding:8px 11px; min-height:40px; font-size:13.5px; border-radius:10px}
+.btn-gold{background:linear-gradient(135deg,#DDB955,#BA9025); color:#1D1502; box-shadow:0 2px 0 rgba(0,0,0,.10)}
+.btn-em{background:var(--emerald); color:#fff}
+.btn-navy{background:var(--navy-800); color:#fff}
+.btn-plain{background:#fff; border-color:var(--line); color:var(--text)}
+.btn-danger{background:#fff; border-color:#EDBEB9; color:#B23B2C}
+.icon-btn{width:40px; height:40px; flex:none; border-radius:10px; border:1.5px solid var(--line); background:#fff; font-size:16px; display:inline-grid; place-items:center; padding:0}
+.icon-btn:hover{border-color:#B9C7DE}
+
+/* ---------- mobile cards ---------- */
+#custCards{display:none; flex-direction:column; gap:12px}
+.ccard{border:1.5px solid var(--line); border-radius:16px; padding:15px 15px 13px; background:#fff}
+.ccard.is-hot{background:#FFFBF0; border-color:#F0DFB4}
+.cc-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:10px}
+.cc-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; padding:10px 0; border-top:1px dashed var(--line); border-bottom:1px dashed var(--line)}
+.cc-cell .k{display:block; font-size:12px; font-weight:800; color:var(--faint); margin-bottom:1px}
+.cc-cell .v{display:block; font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.4}
+.cc-memo{font-size:13px; color:var(--muted); margin:9px 0 0}
+.cc-actions{display:flex; gap:7px; margin-top:12px; flex-wrap:wrap}
+.cc-actions .btn{flex:1 1 auto; white-space:nowrap}
+.empty{padding:34px 16px; text-align:center; color:var(--muted)}
+.empty .e-ico{font-size:36px}
+.empty p{margin:8px 0 14px; font-weight:700}
+
+/* ---------- data card ---------- */
+.data-lead{display:flex; gap:10px; align-items:flex-start; background:var(--emerald-soft); border:1.5px solid #BFE4D7; color:#0B5F4B; border-radius:14px; padding:13px 15px; font-size:14.5px; font-weight:700; margin-bottom:14px; line-height:1.5}
+.data-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px}
+.data-grid .btn{width:100%}
+.data-note{font-size:13px; color:var(--muted); margin:12px 2px 0}
+
+/* ---------- FAQ / promo / footer ---------- */
+.faq-block{margin:26px 0 8px}
+.faq-block h2{font-size:20px; font-weight:900; color:var(--navy-900); margin:0 0 12px}
+details{background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:0 16px; margin-bottom:10px}
+summary{list-style:none; display:flex; justify-content:space-between; gap:10px; font-weight:800; font-size:16px; padding:15px 0; color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋'; color:var(--gold-strong); font-weight:900; flex:none}
+details[open] summary::after{content:'－'}
+details p{margin:0 0 16px; color:#3C4D6B; font-size:15px}
+
+.promo{background:radial-gradient(700px 260px at 92% 0%, #27497f 0%, rgba(39,73,127,0) 65%), linear-gradient(135deg,#0C1932,#15305C); color:#fff; border-radius:22px; padding:24px; display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:22px 0 8px}
+.promo h2{margin:0 0 6px; font-size:20px; font-weight:900; color:#fff}
+.promo p{margin:0; color:#C5D2E8; font-size:14.5px; max-width:680px}
+.promo .btn{flex:none}
+
+.footer{padding:22px 0 40px; color:var(--muted); font-size:13.5px; text-align:center}
+.footer b{color:var(--navy-800)}
+.footer .f-links{margin-top:6px}
+.footer a{color:var(--sky); font-weight:700; text-decoration:none}
+
+/* ---------- overlays / modals ---------- */
+.overlay{position:fixed; inset:0; z-index:100; background:rgba(8,16,33,.58); display:flex; align-items:center; justify-content:center; padding:20px}
+.modal{background:#fff; border-radius:20px; width:100%; max-width:620px; max-height:92vh; max-height:92dvh; overflow:auto; box-shadow:0 30px 80px rgba(8,17,35,.4); outline:none}
+.modal-lg{max-width:680px}
+.modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:20px 22px 4px}
+.modal-head h2{margin:0; font-size:20px; font-weight:900; color:var(--navy-900)}
+.modal-sub{margin:4px 0 0; font-size:14px; color:var(--muted); font-weight:700}
+.x-btn{width:40px; height:40px; flex:none; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-size:16px; color:var(--muted)}
+.modal-body{padding:8px 22px 6px}
+.modal-foot{display:flex; gap:8px; flex-wrap:wrap; padding:14px 22px 22px}
+.modal-foot .btn{flex:1 1 150px}
+
+.field-label{font-size:13.5px; font-weight:800; color:#41557A; margin:14px 0 7px}
+.field-label:first-child{margin-top:8px}
+.f-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.f-field{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
+.f-field label{font-size:13.5px; font-weight:800; color:#41557A}
+.f-field label .opt{font-weight:700; color:var(--faint); font-size:12px; margin-left:4px}
+.f-field input,.f-field select,.f-field textarea{width:100%; min-height:48px; border:1.5px solid var(--line); border-radius:12px; padding:10px 13px; font-size:16px; background:#FAFCFF; color:var(--text); outline:none}
+.f-field textarea{min-height:84px; resize:vertical; line-height:1.5}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--gold); background:#fff}
+.f-field .err{font-size:12.5px; color:var(--red); font-weight:700}
+.f-preview{font-size:13.5px; color:#0B5F4B; background:var(--emerald-soft); border:1px solid #BFE4D7; border-radius:12px; padding:10px 13px; font-weight:700; margin:2px 0 6px; line-height:1.5}
+.f-preview:empty{display:none}
+.date-quick{display:flex; gap:6px; margin-top:6px}
+.date-quick button{font-size:12.5px; font-weight:800; border:1.5px solid var(--line); background:#fff; border-radius:8px; padding:5px 9px; color:var(--muted)}
+
+/* ---------- generator ---------- */
+.picks{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px}
+.pick{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:11px 11px; font-size:14.5px; font-weight:800; color:var(--text); text-align:left; min-height:46px; line-height:1.3}
+.pick.is-on{background:var(--navy-800); border-color:var(--navy-800); color:#fff}
+.segments{display:flex; gap:0; border:1.5px solid var(--line); border-radius:12px; overflow:hidden}
+.seg{flex:1 1 0; border:0; background:#fff; padding:11px 8px; font-size:14.5px; font-weight:800; color:var(--muted); min-height:46px}
+.seg + .seg{border-left:1.5px solid var(--line)}
+.seg.is-on{background:var(--gold-soft); color:#6B4E05}
+.sms-text{width:100%; border:1.5px solid var(--line); border-radius:14px; padding:13px 14px; font-size:16px; line-height:1.65; background:#FAFCFF; color:var(--text); resize:vertical; outline:none; min-height:150px}
+.sms-text:focus{border-color:var(--gold); background:#fff}
+.meta-row{display:flex; justify-content:space-between; gap:10px; margin:8px 2px 0; font-size:12.5px; color:var(--muted); font-weight:700; flex-wrap:wrap}
+.warn{font-size:13px; color:#9A5B09; background:var(--amber-soft); border:1px solid #F0D7AE; border-radius:10px; padding:9px 12px; margin:10px 0 0; font-weight:700}
+.gen-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.gen-actions .btn{flex:1 1 150px}
+.hint{font-size:13px; color:var(--muted); margin:12px 2px 0}
+.writer-card .wg{display:grid; grid-template-columns:1fr 1fr; gap:26px}
+.writer-card .wg-col{min-width:0}
+.big-select,.big-input{width:100%; min-height:50px; border:1.5px solid var(--line); border-radius:12px; padding:10px 13px; font-size:16px; background:#FAFCFF; color:var(--text); font-weight:700}
+.big-input{margin-top:0}
+#genCustomWrap{margin-top:4px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 24px); background:rgba(12,24,48,.96); color:#fff; padding:13px 20px; border-radius:14px; font-size:15px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:300; max-width:92vw; text-align:center; box-shadow:0 12px 34px rgba(0,0,0,.32); line-height:1.45}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- responsive ---------- */
+@media (max-width: 980px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .writer-card .wg{grid-template-columns:1fr; gap:6px}
+}
+@media (max-width: 860px){
+  .table-wrap{display:none!important}
+  #custCards{display:flex}
+}
+@media (max-width: 640px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  .brand-name{font-size:18px}
+  .brand-sub{font-size:12px}
+  .top-actions{width:100%; justify-content:space-between}
+  .secure-badge{font-size:12.5px; padding:7px 11px}
+  .hero{padding:20px 0 4px}
+  .hero h1{font-size:23px}
+  .hero-sub{font-size:14.5px}
+  .hero-stat{padding:9px 16px; min-width:120px}
+  .hs-num{font-size:28px}
+  .kpis{gap:10px; margin:14px 0 16px}
+  .kpi{padding:12px 11px; gap:9px; min-height:86px; border-radius:16px}
+  .kpi-ico{width:40px; height:40px; font-size:20px; border-radius:12px}
+  .kpi-num{font-size:26px}
+  .kpi-label{font-size:13px}
+  .kpi-sub{display:none}
+  .kpi-arrow{display:none}
+  .card{padding:15px; border-radius:18px}
+  .sec-title{font-size:18px}
+  .f-row{grid-template-columns:1fr}
+  .overlay{align-items:flex-end; padding:0}
+  .modal{max-width:100%; border-radius:20px 20px 0 0; max-height:92dvh}
+  .modal-head{padding:16px 16px 2px}
+  .modal-body{padding:6px 16px 4px}
+  .modal-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom, 0px))}
+  .picks{grid-template-columns:1fr 1fr}
+  .promo{padding:19px}
+  .toast{bottom:16px}
+}
+@media (max-width: 360px){
+  .picks{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr; gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none"><path d="M32 10l18 7v13c0 11-8 19-18 24-10-5-18-13-18-24V17z" fill="#0E1B33"/><path d="M23 32l7 7 12-13" stroke="#EBCB6B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">도율파더 <span>FC 고객케어</span></div>
+        <div class="brand-sub">보험설계사 고객관리 · 상령일/갱신/생일 D-Day · 1초 맞춤 문자</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="secure-badge">🔒 외부 전송 0건 · 내 브라우저에만 저장</span>
+      <button type="button" class="btn-ghost-light" data-action="open-settings">⚙️ 서명 설정</button>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="화면 전환">
+    <button type="button" class="tab is-active" data-action="set-view" data-view="board" id="tab-board">📋 고객 보드</button>
+    <button type="button" class="tab" data-action="set-view" data-view="writer" id="tab-writer">✍️ 1초 문자 생성기</button>
+  </nav>
+</header>
+
+<main class="wrap main">
+
+  <!-- ================= BOARD VIEW ================= -->
+  <section id="view-board" class="view">
+
+    <div class="hero">
+      <div>
+        <div class="hero-date" id="todayLine">오늘</div>
+        <h1>오늘의 케어 브리핑</h1>
+        <p class="hero-sub">상령일·갱신/만기·생일·연락 주기를 한 화면에서 확인하고, 1초 만에 맞춤 문자를 보내 보세요.</p>
+      </div>
+      <div class="hero-stat" aria-live="polite">
+        <div class="hs-num" id="heroCount">0</div>
+        <div class="hs-label">오늘 챙길 고객</div>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis">
+      <button type="button" class="kpi kpi-age" data-action="set-filter" data-filter="age" data-scroll="list" aria-pressed="false">
+        <span class="kpi-ico" aria-hidden="true">🔥</span>
+        <span class="kpi-body">
+          <span class="kpi-num" id="kpi-age">0</span>
+          <span class="kpi-label">상령일 D-60 이내</span>
+          <span class="kpi-sub">보험나이 기준일 전에 미리 챙겨요</span>
+        </span>
+        <span class="kpi-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="kpi kpi-renew" data-action="set-filter" data-filter="renew" data-scroll="list" aria-pressed="false">
+        <span class="kpi-ico" aria-hidden="true">⏰</span>
+        <span class="kpi-body">
+          <span class="kpi-num" id="kpi-renew">0</span>
+          <span class="kpi-label">갱신/만기 D-30 이내</span>
+          <span class="kpi-sub">갱신·만기 예정일이 다가온 고객</span>
+        </span>
+        <span class="kpi-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="kpi kpi-birth" data-action="set-filter" data-filter="birth" data-scroll="list" aria-pressed="false">
+        <span class="kpi-ico" aria-hidden="true">🎂</span>
+        <span class="kpi-body">
+          <span class="kpi-num" id="kpi-birth">0</span>
+          <span class="kpi-label">생일 이번달</span>
+          <span class="kpi-sub">이번 달 생신을 맞는 고객</span>
+        </span>
+        <span class="kpi-arrow" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="kpi kpi-contact" data-action="set-filter" data-filter="contact" data-scroll="list" aria-pressed="false">
+        <span class="kpi-ico" aria-hidden="true">📞</span>
+        <span class="kpi-body">
+          <span class="kpi-num" id="kpi-contact">0</span>
+          <span class="kpi-label">연락 미룸 30일+</span>
+          <span class="kpi-sub">30일 넘게 안부가 뜸했어요</span>
+        </span>
+        <span class="kpi-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <section class="card table-card" id="listSection" aria-labelledby="listTitle">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" id="listTitle">👥 고객 목록</h2>
+          <div class="sec-count" id="listCount">고객 0명</div>
+        </div>
+        <button type="button" class="btn btn-gold" data-action="open-add" id="btnAdd">＋ 고객 추가</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <span class="s-ico" aria-hidden="true">🔎</span>
+          <input type="search" id="q" placeholder="이름·연락처·메모·태그 검색" aria-label="고객 검색" autocomplete="off">
+        </div>
+        <select id="sortSel" class="sort" aria-label="정렬 기준">
+          <option value="smart">추천순 (긴급도)</option>
+          <option value="sang">상령일 임박순</option>
+          <option value="renew">갱신 임박순</option>
+          <option value="birth">생일 임박순</option>
+          <option value="contact">연락 오래된순</option>
+          <option value="name">이름 가나다순</option>
+        </select>
+      </div>
+
+      <div class="chips" id="filterChips" role="group" aria-label="고객 필터">
+        <button type="button" class="chip is-active" data-action="set-filter" data-filter="all">전체 <b id="c-all">0</b></button>
+        <button type="button" class="chip" data-action="set-filter" data-filter="age">🔥 상령일 임박 <b id="c-age">0</b></button>
+        <button type="button" class="chip" data-action="set-filter" data-filter="renew">⏰ 갱신 임박 <b id="c-renew">0</b></button>
+        <button type="button" class="chip" data-action="set-filter" data-filter="birth">🎂 생일 이번달 <b id="c-birth">0</b></button>
+        <button type="button" class="chip" data-action="set-filter" data-filter="contact">📞 연락할 분 <b id="c-contact">0</b></button>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table class="cust" id="custTable">
+          <thead>
+            <tr>
+              <th scope="col">고객</th>
+              <th scope="col">생년월일 · 생일</th>
+              <th scope="col">상령일</th>
+              <th scope="col">갱신 · 만기</th>
+              <th scope="col">마지막 연락</th>
+              <th scope="col">상태</th>
+              <th scope="col">관리</th>
+            </tr>
+          </thead>
+          <tbody id="custBody"></tbody>
+        </table>
+      </div>
+      <div id="custCards" aria-label="고객 목록 (모바일)"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <div class="e-ico" aria-hidden="true">🗂️</div>
+        <p id="emptyMsg">조건에 맞는 고객이 없어요.</p>
+        <button type="button" class="btn btn-plain" data-action="set-filter" data-filter="all">전체 고객 보기</button>
+        <button type="button" class="btn btn-gold" data-action="open-add">＋ 고객 추가</button>
+      </div>
+    </section>
+
+    <section class="card data-card" aria-labelledby="dataTitle">
+      <div class="sec-head">
+        <h2 class="sec-title" id="dataTitle">🔐 데이터 · 백업</h2>
+      </div>
+      <div class="data-lead">
+        <span aria-hidden="true">🛡️</span>
+        <span>고객 데이터는 이 기기 밖으로 절대 전송되지 않아요. 모든 고객 정보는 지금 쓰는 브라우저(localStorage)에만 저장되며, 외부 서버로 보내는 기능은 없습니다.</span>
+      </div>
+      <div class="data-grid">
+        <button type="button" class="btn btn-navy" data-action="export-csv">⬇️ 엑셀(CSV) 내보내기</button>
+        <button type="button" class="btn btn-plain" data-action="import-csv">⬆️ 엑셀(CSV) 불러오기</button>
+        <button type="button" class="btn btn-plain" data-action="json-backup">🗂️ JSON 전체 백업</button>
+        <button type="button" class="btn btn-plain" data-action="json-restore">📥 JSON 백업 복원</button>
+        <button type="button" class="btn btn-plain" data-action="clear-samples">🧹 샘플 지우기</button>
+        <button type="button" class="btn btn-plain" data-action="reload-samples">♻️ 샘플 다시 불러오기</button>
+        <button type="button" class="btn btn-danger" data-action="reset-all">⚠️ 전체 데이터 초기화</button>
+      </div>
+      <p class="data-note">💡 CSV는 한글 엑셀에서 글자가 깨지지 않도록 UTF-8(BOM)로 저장됩니다. 브라우저 데이터를 지우거나 기기를 바꾸기 전에는 꼭 CSV 또는 JSON으로 백업해 두세요. 공용 PC에서는 사용 후 [전체 데이터 초기화]를 눌러 주세요.</p>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">❓ 자주 묻는 질문</h2>
+      <details open>
+        <summary>상령일(보험나이 기준일)은 어떻게 계산되나요?</summary>
+        <p>생일 <b>6개월 전 날짜</b>를 상령일로 계산합니다. 예를 들어 생일이 7월 18일이면 상령일은 1월 18일입니다. 2월 29일생이나 8월 31일생처럼 6개월 전 같은 날짜가 없는 경우에는 그 달의 마지막 날(2월 28일·29일)로 자동 보정합니다(엑셀 EDATE 함수와 같은 방식). 만나이·생일 D-Day·상령일 D-Day·갱신 D-Day는 생년월일과 갱신일만 입력하면 오늘 날짜 기준으로 자동 계산됩니다.</p>
+      </details>
+      <details>
+        <summary>고객 정보는 어디에 저장되나요? 안전한가요?</summary>
+        <p>모든 고객 정보는 지금 사용 중인 브라우저의 <b>localStorage에만 저장</b>됩니다. 서버·클라우드로 전송하는 기능은 전혀 없습니다(외부 전송 0건). 다만 브라우저 데이터 삭제, 기기 변경, 시크릿(비공개) 모드에서는 사라지므로 <b>[엑셀(CSV) 내보내기] 또는 [JSON 전체 백업]</b>으로 수시로 보관해 주세요. 공용 PC에서는 사용 후 [전체 데이터 초기화]로 지우는 것이 안전합니다.</p>
+      </details>
+      <details>
+        <summary>아이폰·갤럭시에서도 쓸 수 있나요? 문자 앱 연동은 어떻게 되나요?</summary>
+        <p>휴대폰 브라우저(사파리·크롬)에서도 그대로 작동합니다. <b>[문자 앱 열기]</b>를 누르면 기기의 문자 앱이 열리고 연락처와 문구가 자동으로 입력됩니다. 다만 기기·브라우저마다 저장 공간이 따로라서, PC에서 입력한 고객은 CSV나 JSON으로 내보내 휴대폰에서 불러오면 됩니다. PC에서는 문자 앱이 열리지 않을 수 있으니 [문자 복사] 후 휴대폰으로 보내세요.</p>
+      </details>
+      <details>
+        <summary>무료 웹 도구와 엑셀(.xlsx) 템플릿은 무엇이 다른가요?</summary>
+        <p>이 웹 도구는 설치 없이 브라우저에서 바로 쓰는 <b>무료 도구</b>입니다. 엑셀 템플릿은 엑셀에서 열어 쓰는 <b>4시트(.xlsx) 파일</b>로, 고객관리표 110행·자동 계산 수식·조건부 서식·대시보드 차트·21개 문자 템플릿이 들어 있습니다. 오프라인 엑셀에서 관리하고 싶은 분께 맞습니다.</p>
+      </details>
+      <details>
+        <summary>보험업법·개인정보 관련해 주의할 점이 있나요?</summary>
+        <p>이 도구는 일정 관리와 안부·안내 문자 초안 작성을 돕는 도구입니다. 특정 상품 권유, 수익·보장 약속, 과장 광고 문구는 넣지 않았습니다. 실제 문자 발송 전에는 내용을 꼭 확인해 주시고, 고객 정보 수집·이용 시에는 개인정보보호법과 소속 회사 규정을 지켜 주세요. 발송에 대한 책임은 발송자에게 있습니다.</p>
+      </details>
+    </section>
+
+    <section class="promo" aria-labelledby="promoTitle">
+      <div>
+        <h2 id="promoTitle">📗 실무용 엑셀(.xlsx) 자동 대시보드 풀버전 · 맞춤 고객케어 패키지 문의</h2>
+        <p>엑셀에서 열기만 하면 바로 쓰는 4시트 고객관리 템플릿(고객관리표 110행 · 자동 계산 수식 · 조건부 서식 · 대시보드 차트 · 문자 템플릿 21종)을 도율파더 스토어에서 만나보세요.</p>
+      </div>
+      <a class="btn btn-gold" href="https://www.latpeed.com/stores/IuwzW" target="_blank" rel="noopener noreferrer">도율파더 스토어에서 보기 →</a>
+    </section>
+  </section>
+
+  <!-- ================= WRITER VIEW ================= -->
+  <section id="view-writer" class="view" hidden>
+    <div class="hero">
+      <div>
+        <div class="hero-date">✍️ 1초 맞춤 문자 생성기</div>
+        <h1>상황과 말투만 고르면 문자 완성</h1>
+        <p class="hero-sub">고객의 이름·생일·상령일·갱신일이 자동으로 들어갑니다. 상황 7종 × 말투 3종 = 21가지 템플릿.</p>
+      </div>
+    </div>
+
+    <section class="card writer-card">
+      <div class="wg">
+        <div class="wg-col">
+          <label class="field-label" for="genCustomer">1. 고객 선택</label>
+          <select id="genCustomer" class="big-select"></select>
+
+          <div id="genCustomWrap" hidden>
+            <label class="field-label" for="genCustomName">받는 분 이름</label>
+            <input id="genCustomName" class="big-input" type="text" placeholder="예: 김민수" autocomplete="off">
+          </div>
+
+          <div class="field-label">2. 상황 선택</div>
+          <div class="picks" id="genSituations"></div>
+
+          <div class="field-label">3. 말투 선택</div>
+          <div class="segments" id="genTones"></div>
+        </div>
+
+        <div class="wg-col">
+          <label class="field-label" for="genText">4. 완성된 문자 — 자유롭게 수정하세요</label>
+          <textarea id="genText" class="sms-text" rows="9" spellcheck="false" placeholder="상황과 말투를 고르면 여기에 문자가 완성됩니다."></textarea>
+          <div class="meta-row"><span id="genMeta"></span></div>
+          <p class="warn" id="genWarn" hidden></p>
+          <div class="gen-actions">
+            <button type="button" class="btn btn-gold" data-action="gen-copy" data-scope="gen" id="genCopy">📋 문자 복사</button>
+            <button type="button" class="btn btn-navy" data-action="gen-sms" data-scope="gen" id="genSms">📨 문자 앱 열기</button>
+            <button type="button" class="btn btn-em" data-action="gen-done" data-scope="gen" id="genDone">✅ 연락 완료 기록</button>
+          </div>
+          <p class="hint">💡 발송 전 문구를 꼭 확인해 주세요. 특정 상품 권유·보장 약속 문구는 넣지 않았습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">📚 21개 템플릿 구성</h2>
+      <p class="hint" style="margin-top:8px">🎂 생일 축하 · ⏰ 상령일 안내 · 📋 갱신/만기 안내 · 🙏 청약·상담 감사 · 🏥 보험금 청구 응원 · 🎊 명절·새해 안부 · ☕ 안부 인사 — 7가지 상황마다 <b>정중하게 / 친근하게 / 짧고 깔끔하게</b> 3가지 말투가 준비되어 있습니다. 고객을 선택하면 이름·날짜가 자동으로 바뀌고, 생성된 문구는 자유롭게 고쳐서 보낼 수 있어요.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="footer wrap">
+  <div><b>도율파더 FC 고객케어</b> · 보험설계사 고객관리 · D-Day · 문자 도우미 (무료 웹 도구)</div>
+  <div class="f-links">고객 데이터는 서버로 전송되지 않습니다 · 보험 상품 권유·보장 약속 문구 없음 · <a href="https://www.latpeed.com/stores/IuwzW" target="_blank" rel="noopener noreferrer">도율파더 스토어</a></div>
+</footer>
+
+<!-- ============ customer form modal ============ -->
+<div class="overlay" id="m-customer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="f-title" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="f-title">고객 추가</h2>
+        <p class="modal-sub" id="f-sub">이름과 생년월일만 넣어도 상령일·만나이·D-Day가 자동 계산됩니다.</p>
+      </div>
+      <button type="button" class="x-btn" data-action="close-modal" data-modal="m-customer" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="f-row">
+        <div class="f-field">
+          <label for="f-name">이름 <span class="opt">필수</span></label>
+          <input id="f-name" type="text" maxlength="30" placeholder="예: 김민수" autocomplete="off">
+          <span class="err" id="f-name-err" hidden></span>
+        </div>
+        <div class="f-field">
+          <label for="f-grade">관계 · 등급</label>
+          <select id="f-grade"></select>
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="f-field">
+          <label for="f-phone">연락처 <span class="opt">선택</span></label>
+          <input id="f-phone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="off">
+        </div>
+        <div class="f-field">
+          <label for="f-birth">생년월일 <span class="opt">선택 · 자동 계산</span></label>
+          <input id="f-birth" type="date">
+        </div>
+      </div>
+      <div class="f-row">
+        <div class="f-field">
+          <label for="f-renew">갱신 · 만기일 <span class="opt">선택</span></label>
+          <input id="f-renew" type="date">
+        </div>
+        <div class="f-field">
+          <label for="f-last">마지막 연락일 <span class="opt">선택</span></label>
+          <input id="f-last" type="date">
+          <div class="date-quick">
+            <button type="button" data-action="set-today-field" data-field="f-last">오늘로 설정</button>
+            <button type="button" data-action="clear-field" data-field="f-last">지우기</button>
+          </div>
+        </div>
+      </div>
+      <div class="f-preview" id="f-preview"></div>
+      <div class="f-field">
+        <label for="f-memo">메모 <span class="opt">가족 · 관심사 · 주의사항</span></label>
+        <textarea id="f-memo" maxlength="200" placeholder="예: 자녀 결혼 준비 중, 건강검진에 관심"></textarea>
+      </div>
+      <div class="f-field">
+        <label for="f-tags">태그 <span class="opt">쉼표로 구분</span></label>
+        <input id="f-tags" type="text" maxlength="80" placeholder="예: 자녀, 건강" autocomplete="off">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-gold" data-action="save-customer" id="f-save">저장하기</button>
+      <button type="button" class="btn btn-plain" data-action="close-modal" data-modal="m-customer">취소</button>
+      <button type="button" class="btn btn-danger" data-action="ask-delete" id="f-delete" hidden>이 고객 삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ sms modal ============ -->
+<div class="overlay" id="m-sms" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="msmTitle" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="msmTitle">✍️ 1초 문자 쓰기</h2>
+        <p class="modal-sub" id="msmCustInfo"></p>
+      </div>
+      <button type="button" class="x-btn" data-action="close-modal" data-modal="m-sms" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-label">1. 상황 선택</div>
+      <div class="picks" id="msmSituations"></div>
+      <div class="field-label">2. 말투 선택</div>
+      <div class="segments" id="msmTones"></div>
+      <div class="field-label">3. 완성된 문자 — 자유롭게 수정하세요</div>
+      <textarea id="msmText" class="sms-text" rows="7" spellcheck="false"></textarea>
+      <div class="meta-row"><span id="msmMeta"></span></div>
+      <p class="warn" id="msmWarn" hidden></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-gold" data-action="gen-copy" data-scope="msm" id="msmCopy">📋 문자 복사</button>
+      <button type="button" class="btn btn-navy" data-action="gen-sms" data-scope="msm" id="msmSms">📨 문자 앱 열기</button>
+      <button type="button" class="btn btn-em" data-action="gen-done" data-scope="msm" id="msmDone">✅ 연락 완료 기록</button>
+      <button type="button" class="btn btn-plain" data-action="close-modal" data-modal="m-sms">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ settings modal ============ -->
+<div class="overlay" id="m-settings" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setTitle" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="setTitle">⚙️ 서명 설정</h2>
+        <p class="modal-sub">문자 맨 끝의 {서명} 자리에 '보내는 분 이름 드림'으로 들어갑니다.</p>
+      </div>
+      <button type="button" class="x-btn" data-action="close-modal" data-modal="m-settings" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="f-field">
+        <label for="set-sender">보내는 분 이름 · 소속</label>
+        <input id="set-sender" type="text" maxlength="40" placeholder="예: 박지은 (도율파더 FC)" autocomplete="off">
+      </div>
+      <p class="hint" id="set-preview" style="margin-top:0"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-gold" data-action="save-settings">저장하기</button>
+      <button type="button" class="btn btn-plain" data-action="close-modal" data-modal="m-settings">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ confirm modal ============ -->
+<div class="overlay" id="m-confirm" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cf-title" aria-describedby="cf-msg" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="cf-title">확인</h2>
+      </div>
+      <button type="button" class="x-btn" data-action="close-modal" data-modal="m-confirm" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="cf-msg" style="margin:4px 0 10px; color:#3C4D6B; font-size:15.5px; line-height:1.6"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-plain" data-action="close-modal" data-modal="m-confirm" id="cf-cancel">취소</button>
+      <button type="button" class="btn btn-danger" data-action="confirm-ok" id="cf-ok">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ import choice modal ============ -->
+<div class="overlay" id="m-import" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imp-title" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <h2 id="imp-title">📄 불러오기</h2>
+        <p class="modal-sub" id="imp-sub"></p>
+      </div>
+      <button type="button" class="x-btn" data-action="close-modal" data-modal="m-import" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="imp-msg" style="margin:4px 0 8px; color:#3C4D6B; font-size:15px; line-height:1.6"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-em" data-action="import-merge" id="imp-merge">기존 고객에 추가 (병합)</button>
+      <button type="button" class="btn btn-navy" data-action="import-replace" id="imp-replace">기존 목록을 교체 (덮어쓰기)</button>
+      <button type="button" class="btn btn-plain" data-action="close-modal" data-modal="m-import">취소</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileCsv" accept=".csv,text/csv" hidden>
+<input type="file" id="fileJson" accept=".json,application/json" hidden>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:20px;text-align:center;font-weight:700">이 도구를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</div></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   상수 · 템플릿
+   ========================================================= */
+var STORAGE_KEY = 'doyulfather_fc_crm_v1';
+var DAY = 86400000;
+var GRADES = ['VIP','일반','가족','지인','가망'];
+var WEEKDAY = ['일','월','화','수','목','금','토'];
+var SAMPLE_PHONE_PREFIX = '010-0000-';
+
+var SITUATIONS = [
+  { id:'birthday', label:'🎂 생일 축하' },
+  { id:'ageup',    label:'⏰ 상령일 안내' },
+  { id:'renew',    label:'📋 갱신/만기 안내' },
+  { id:'thanks',   label:'🙏 청약·상담 감사' },
+  { id:'claim',    label:'🏥 보험금 청구 응원' },
+  { id:'holiday',  label:'🎊 명절·새해 안부' },
+  { id:'hello',    label:'☕ 안부 인사' }
+];
+var TONES = [
+  { id:'polite',   label:'정중하게' },
+  { id:'friendly', label:'친근하게' },
+  { id:'short',    label:'짧고 깔끔하게' }
+];
+
+/* 상황 7종 × 말투 3종 = 21개 템플릿
+   자리표시자: {호칭} {이름} {생일} {상령일} {상령D} {갱신일} {갱신D} {서명} */
+var TEMPLATES = {
+  birthday: {
+    polite: '{호칭}, 안녕하세요. {생일} 생신을 맞이하신 날을 진심으로 축하드립니다. 늘 건강하고 평안하시길 바라며, 행복 가득한 한 해 보내시길 기원합니다. — {서명}',
+    friendly: '{호칭}~ 오늘은 {생일} 생신날이에요! 진심으로 축하드려요 🎂 맛있는 것도 드시고 사랑하는 가족분들과 행복한 하루 보내세요! — {서명}',
+    short: '{호칭}, {생일} 생신을 진심으로 축하드립니다. 늘 건강하고 행복하세요 🎂 — {서명}'
+  },
+  ageup: {
+    polite: '{호칭}, 안녕하세요. {상령일}은 보험나이 기준이 바뀌는 상령일입니다. 미리 확인해 두시면 좋을 내용이 있어 연락드렸습니다. 편하신 시간에 회신 주시면 자세히 안내드리겠습니다. — {서명}',
+    friendly: '{호칭}~ {상령일}이 상령일(보험나이 기준일)이라서 미리 알려드려요. 궁금한 점 있으시면 편하게 연락 주세요! — {서명}',
+    short: '{호칭}, {상령일}이 상령일입니다. 확인이 필요하시면 편하게 연락 주세요. — {서명}'
+  },
+  renew: {
+    polite: '{호칭}, 안녕하세요. {갱신일}이 계약 갱신·만기 예정일입니다. 가입 내역 중 확인이 필요한 부분이 있으시면 편하신 시간에 말씀해 주세요. 꼼꼼히 도와드리겠습니다. — {서명}',
+    friendly: '{호칭}~ {갱신일}이 갱신·만기 예정일이라서 미리 알려드려요! 확인하실 부분 있으면 편하게 연락 주세요. — {서명}',
+    short: '{호칭}, {갱신일} 갱신·만기 예정일 안내드립니다. 확인 필요 시 연락 주세요. — {서명}'
+  },
+  thanks: {
+    polite: '{호칭}, 안녕하세요. 이번 청약·상담을 믿고 맡겨 주셔서 진심으로 감사드립니다. 궁금하신 점이나 불편하신 점이 있으시면 언제든 편하게 연락 주세요. — {서명}',
+    friendly: '{호칭}~ 이번에 믿고 맡겨 주셔서 정말 감사해요! 앞으로 궁금한 점 있으면 편하게 물어보세요. 제가 꼼꼼히 챙겨드릴게요! — {서명}',
+    short: '{호칭}, 믿고 맡겨 주셔서 진심으로 감사합니다. 궁금한 점은 언제든 연락 주세요. — {서명}'
+  },
+  claim: {
+    polite: '{호칭}, 안녕하세요. 보험금 청구 진행은 잘 되어가시나요? 서류 준비나 절차 중 궁금하신 점이 있으시면 언제든 연락 주세요. 빠른 쾌유를 진심으로 기원합니다. — {서명}',
+    friendly: '{호칭}~ 청구 진행 잘 되어가고 계셔요? 서류 때문에 막히는 부분 있으면 바로 알려 주세요. 빨리 회복하시길 바라요! — {서명}',
+    short: '{호칭}, 청구 관련 궁금한 점 있으시면 언제든 연락 주세요. 쾌유를 기원합니다. — {서명}'
+  },
+  holiday: {
+    polite: '{호칭}, 안녕하세요. 다가오는 명절·새해를 맞아 감사 인사드립니다. 가족과 함께 따뜻하고 풍성한 시간 보내시길 바라며, 늘 건강하시고 하시는 일 모두 이루시길 기원합니다. — {서명}',
+    friendly: '{호칭}~ 명절·새해 잘 보내고 계셔요? 가족분들과 따뜻한 시간 보내시고, 새해에는 더 좋은 일만 가득하길 바라요! — {서명}',
+    short: '{호칭}, 따뜻한 명절·새해 보내세요. 늘 건강하고 행복하시길 바랍니다. — {서명}'
+  },
+  hello: {
+    polite: '{호칭}, 안녕하세요. 별다른 용무는 아니고 오랜만에 안부 여쭙고 싶어 연락드렸습니다. 그동안 잘 지내셨는지요? 편하실 때 답장 주세요. — {서명}',
+    friendly: '{호칭}~ 잘 지내고 계셔요? 오랜만에 생각나서 연락드려요. 요즘 어떻게 지내시는지 궁금해요! — {서명}',
+    short: '{호칭}, 오랜만에 안부 여쭙니다. 평안하시길 바랍니다. — {서명}'
+  }
+};
+
+var DEFAULT_SETTINGS = { senderName: '도율파더 FC 고객케어' };
+
+var GEN_EL = {
+  gen: { sit:'#genSituations', tone:'#genTones', text:'#genText', meta:'#genMeta', warn:'#genWarn', done:'#genDone', sms:'#genSms', copy:'#genCopy' },
+  msm: { sit:'#msmSituations', tone:'#msmTones', text:'#msmText', meta:'#msmMeta', warn:'#msmWarn', done:'#msmDone', sms:'#msmSms', copy:'#msmCopy' }
+};
+
+/* =========================================================
+   유틸
+   ========================================================= */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+  });
+}
+function pad2(n){ return n < 10 ? '0' + n : String(n); }
+function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* ---------- 날짜 (UTC 정수 연산으로 시간대·서머타임 영향 없음) ---------- */
+function todayUTC(){ var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+function ymdOf(ts){ var d = new Date(ts); return { y:d.getUTCFullYear(), m:d.getUTCMonth() + 1, d:d.getUTCDate() }; }
+function isoOf(ts){ var p = ymdOf(ts); return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
+function parseISO(s){
+  if (!s) return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var ts = Date.UTC(y, mo - 1, d);
+  var c = new Date(ts);
+  if (c.getUTCFullYear() !== y || c.getUTCMonth() + 1 !== mo || c.getUTCDate() !== d) return null;
+  return ts;
+}
+/* 엑셀 EDATE와 동일: 월을 더하되 해당 월에 그 날짜가 없으면 말일로 보정 */
+function edate(y, m, d, months){
+  var total = (y * 12 + (m - 1)) + months;
+  var ny = Math.floor(total / 12);
+  var nm = ((total % 12) + 12) % 12 + 1;
+  var last = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+  return Date.UTC(ny, nm - 1, Math.min(d, last));
+}
+function edateTs(ts, months){ var p = ymdOf(ts); return edate(p.y, p.m, p.d, months); }
+function daysDiff(a, b){ return Math.round((b - a) / DAY); }
+function fmtKo(ts){ var p = ymdOf(ts); return p.y + '년 ' + p.m + '월 ' + p.d + '일'; }
+function fmtKoW(ts){ var p = ymdOf(ts); return p.y + '년 ' + p.m + '월 ' + p.d + '일(' + WEEKDAY[new Date(ts).getUTCDay()] + ')'; }
+function fmtMD(ts){ var p = ymdOf(ts); return p.m + '월 ' + p.d + '일'; }
+function fmtYMDW(ts){ var p = ymdOf(ts); return p.y + '년 ' + p.m + '월 ' + p.d + '일 ' + WEEKDAY[new Date(ts).getUTCDay()] + '요일'; }
+function ddayText(n){ if (n == null) return ''; if (n === 0) return 'D-DAY'; return n > 0 ? 'D-' + n : 'D+' + Math.abs(n); }
+
+function normDate(v){
+  if (v == null) return '';
+  var s = String(v).trim();
+  if (!s) return '';
+  s = s.replace(/\s+\S.*$/, '').replace(/[./]/g, '-');
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (m) {
+    var iso = m[1] + '-' + pad2(+m[2]) + '-' + pad2(+m[3]);
+    return parseISO(iso) !== null ? iso : '';
+  }
+  if (/^\d{8}$/.test(s)) {
+    var iso2 = s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8);
+    return parseISO(iso2) !== null ? iso2 : '';
+  }
+  return '';
+}
+
+/* =========================================================
+   상태
+   ========================================================= */
+var state = {
+  customers: [],
+  settings: { senderName: DEFAULT_SETTINGS.senderName },
+  filter: 'all',
+  sort: 'smart',
+  query: '',
+  view: 'board',
+  editingId: null,
+  gen: { customerId: '', customName: '', situation: 'hello', tone: 'polite', text: null },
+  msm: { customerId: '', situation: 'birthday', tone: 'polite', text: null }
+};
+var pendingConfirm = null;
+var pendingImport = null;
+var pendingJson = null;
+var lastFocus = null;
+var storageOK = true;
+
+function getSign(){
+  var n = (state.settings && state.settings.senderName ? String(state.settings.senderName) : '').trim();
+  return n ? n + ' 드림' : '담당 설계사 드림';
+}
+
+function sanitizeCustomer(raw){
+  if (!raw || typeof raw !== 'object') return null;
+  var name = String(raw.name == null ? '' : raw.name).trim().slice(0, 30);
+  if (!name) return null;
+  var grade = GRADES.indexOf(raw.grade) >= 0 ? raw.grade : '일반';
+  var c = {
+    id: typeof raw.id === 'string' && raw.id ? raw.id : uid(),
+    name: name,
+    grade: grade,
+    phone: String(raw.phone == null ? '' : raw.phone).trim().slice(0, 20),
+    birth: normDate(raw.birth),
+    renewDate: normDate(raw.renewDate),
+    lastContact: normDate(raw.lastContact),
+    memo: String(raw.memo == null ? '' : raw.memo).trim().slice(0, 200),
+    tags: String(raw.tags == null ? '' : raw.tags).trim().slice(0, 80),
+    sample: !!raw.sample,
+    createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now()
+  };
+  if (raw.sid) c.sid = String(raw.sid);
+  return c;
+}
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      v: 1,
+      savedAt: new Date().toISOString(),
+      settings: state.settings,
+      customers: state.customers
+    }));
+  } catch (e) { storageOK = false; }
+}
+
+function loadState(){
+  var raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { storageOK = false; }
+  if (raw) {
+    try {
+      var data = JSON.parse(raw);
+      if (data && Array.isArray(data.customers)) {
+        state.customers = data.customers.map(sanitizeCustomer).filter(Boolean);
+        if (data.settings && typeof data.settings === 'object') {
+          state.settings = { senderName: String(data.settings.senderName || DEFAULT_SETTINGS.senderName).trim() || DEFAULT_SETTINGS.senderName };
+        }
+        return;
+      }
+    } catch (e) { /* 깨진 저장값이면 첫 방문처럼 샘플로 시작 */ }
+  }
+  state.customers = makeSamples(todayUTC());
+  saveState();
+}
+
+/* =========================================================
+   가상 샘플 고객 5명 (오늘 날짜 기준으로 D-Day가 살아 있게 생성)
+   ========================================================= */
+function makeSamples(today){
+  var tp = ymdOf(today);
+  var dim = new Date(Date.UTC(tp.y, tp.m, 0)).getUTCDate();
+  function shifted(ts, months, ageYears){
+    var p = ymdOf(edateTs(ts, months));
+    return isoOf(edate(p.y - ageYears, p.m, p.d, 0));
+  }
+  var bd = Math.min(tp.d + 4, dim); /* 이번 달 생일 (오늘 + 4일, 월말이면 말일) */
+  var s = [
+    {
+      sid:'sample-1', name:'김민수', grade:'VIP', phone:SAMPLE_PHONE_PREFIX + '0001',
+      birth: shifted(today + 23 * DAY, 6, 52),
+      renewDate: isoOf(today + 66 * DAY), lastContact: isoOf(today - 8 * DAY),
+      memo:'자녀 결혼 준비 중, 건강검진에 관심', tags:'자녀,건강'
+    },
+    {
+      sid:'sample-2', name:'박지영', grade:'일반', phone:SAMPLE_PHONE_PREFIX + '0002',
+      birth: shifted(today, 5, 44),
+      renewDate: isoOf(today + 25 * DAY), lastContact: isoOf(today - 5 * DAY),
+      memo:'두 아이 학부모, 교육 관심', tags:'육아,교육'
+    },
+    {
+      sid:'sample-3', name:'이철수', grade:'가족', phone:SAMPLE_PHONE_PREFIX + '0003',
+      birth: isoOf(Date.UTC(tp.y - 60, tp.m - 1, bd)),
+      renewDate: isoOf(today + 142 * DAY), lastContact: isoOf(today - 55 * DAY),
+      memo:'은퇴 후 등산을 즐김, 무릎 관리', tags:'등산,건강'
+    },
+    {
+      sid:'sample-4', name:'정수연', grade:'지인', phone:SAMPLE_PHONE_PREFIX + '0004',
+      birth: shifted(today, 2, 41),
+      renewDate: isoOf(today + 51 * DAY), lastContact: isoOf(today - 2 * DAY),
+      memo:'반려견 산책 좋아함, 주말 등산 동호회', tags:'반려견,등산'
+    },
+    {
+      sid:'sample-5', name:'최동훈', grade:'가망', phone:SAMPLE_PHONE_PREFIX + '0005',
+      birth: shifted(today, -1, 34),
+      renewDate: isoOf(today + 16 * DAY), lastContact: '',
+      memo:'지인 소개로 첫 상담 예정', tags:'소개,신규'
+    }
+  ];
+  return s.map(function(x){
+    return {
+      id: uid(), sid: x.sid, name: x.name, grade: x.grade, phone: x.phone,
+      birth: x.birth, renewDate: x.renewDate, lastContact: x.lastContact,
+      memo: x.memo, tags: x.tags, sample: true, createdAt: Date.now()
+    };
+  });
+}
+
+/* =========================================================
+   계산 로직 (엑셀 수식과 동일한 규칙)
+   ========================================================= */
+function derive(c, today){
+  var tp = ymdOf(today);
+  var r = {
+    hasBirth:false, age:null, thisBirthday:null, birthDday:null,
+    nextBirthday:null, nextBirthDday:null, birthMonth:null, birthdayThisMonth:false,
+    sang:null, sangDday:null, renew:null, renewDday:null, contactDays:null, needContact:false
+  };
+  if (c.birth) {
+    var b = parseISO(c.birth);
+    if (b !== null) {
+      var bp = ymdOf(b);
+      r.hasBirth = true;
+      r.birthMonth = bp.m;
+      var age = tp.y - bp.y;
+      if (tp.m < bp.m || (tp.m === bp.m && tp.d < bp.d)) age -= 1;
+      r.age = age;
+      r.thisBirthday = edate(bp.y, bp.m, bp.d, 12 * (tp.y - bp.y));
+      r.birthDday = daysDiff(today, r.thisBirthday);
+      r.nextBirthday = r.thisBirthday >= today ? r.thisBirthday : edate(bp.y, bp.m, bp.d, 12 * (tp.y - bp.y + 1));
+      r.nextBirthDday = daysDiff(today, r.nextBirthday);
+      r.birthdayThisMonth = (bp.m === tp.m);
+      /* 상령일 = 생일 6개월 전. 다가오는 상령일 = 다가오는 생일의 6개월 전이 오늘 이후면 그것, 아니면 6개월 뒤(=다음 생일의 6개월 전) */
+      var s = edateTs(r.nextBirthday, -6);
+      if (s < today) s = edateTs(r.nextBirthday, 6);
+      r.sang = s;
+      r.sangDday = daysDiff(today, s);
+    }
+  }
+  if (c.renewDate) {
+    var rt = parseISO(c.renewDate);
+    if (rt !== null) { r.renew = rt; r.renewDday = daysDiff(today, rt); }
+  }
+  if (c.lastContact) {
+    var lt = parseISO(c.lastContact);
+    if (lt !== null) r.contactDays = Math.max(0, daysDiff(lt, today));
+  }
+  r.needContact = (r.contactDays === null) || (r.contactDays >= 30);
+  return r;
+}
+
+function statusOf(d){
+  if (d.sangDday != null && d.sangDday <= 60) return { key:'ageup', label:'🔥 상령일 임박', cls:'st-age' };
+  if (d.renewDday != null && d.renewDday >= 0 && d.renewDday <= 30) return { key:'renew', label:'⏰ 갱신 임박', cls:'st-renew' };
+  if (d.birthdayThisMonth) return { key:'birth', label:'🎂 생일 이번달', cls:'st-birth' };
+  if (d.needContact) return { key:'contact', label:'📞 연락 필요', cls:'st-contact' };
+  return { key:'ok', label:'✅ 안정', cls:'st-ok' };
+}
+
+function matchFilter(d, f){
+  if (f === 'age') return d.sangDday != null && d.sangDday <= 60;
+  if (f === 'renew') return d.renewDday != null && d.renewDday >= 0 && d.renewDday <= 30;
+  if (f === 'birth') return d.birthdayThisMonth;
+  if (f === 'contact') return d.needContact;
+  return true;
+}
+
+function matchesQuery(c, q){
+  if (!q) return true;
+  var hay = [c.name, c.phone, c.memo, c.tags, c.grade].join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function urgencyScore(d){
+  var s = 9999;
+  if (d.sangDday != null && d.sangDday <= 60) s = Math.min(s, d.sangDday);
+  if (d.renewDday != null && d.renewDday >= 0 && d.renewDday <= 30) s = Math.min(s, d.renewDday);
+  if (d.birthdayThisMonth) s = Math.min(s, Math.max(0, d.birthDday) + 0.5);
+  if (d.needContact) s = Math.min(s, 40 + (d.contactDays == null ? 60 : Math.min(d.contactDays, 200)));
+  return s;
+}
+
+function sortList(list){
+  var mode = state.sort;
+  list.sort(function(a, b){
+    var x, y;
+    if (mode === 'smart') {
+      x = urgencyScore(a.d); y = urgencyScore(b.d);
+      if (x !== y) return x - y;
+      return a.c.name.localeCompare(b.c.name, 'ko');
+    }
+    if (mode === 'sang') {
+      x = a.d.sangDday == null ? 1e9 : a.d.sangDday;
+      y = b.d.sangDday == null ? 1e9 : b.d.sangDday;
+      if (x !== y) return x - y;
+      return a.c.name.localeCompare(b.c.name, 'ko');
+    }
+    if (mode === 'renew') {
+      x = a.d.renewDday == null ? 1e9 : (a.d.renewDday >= 0 ? a.d.renewDday : 100000 - a.d.renewDday);
+      y = b.d.renewDday == null ? 1e9 : (b.d.renewDday >= 0 ? b.d.renewDday : 100000 - b.d.renewDday);
+      if (x !== y) return x - y;
+      return a.c.name.localeCompare(b.c.name, 'ko');
+    }
+    if (mode === 'birth') {
+      x = a.d.nextBirthDday == null ? 1e9 : a.d.nextBirthDday;
+      y = b.d.nextBirthDday == null ? 1e9 : b.d.nextBirthDday;
+      if (x !== y) return x - y;
+      return a.c.name.localeCompare(b.c.name, 'ko');
+    }
+    if (mode === 'contact') {
+      x = a.d.contactDays == null ? -1 : a.d.contactDays;
+      y = b.d.contactDays == null ? -1 : b.d.contactDays;
+      if (x !== y) return y - x;
+      return a.c.name.localeCompare(b.c.name, 'ko');
+    }
+    return a.c.name.localeCompare(b.c.name, 'ko');
+  });
+  return list;
+}
+
+function splitTags(s){
+  if (!s) return [];
+  return String(s).split(/[,，\/]/).map(function(t){ return t.trim().replace(/^#/, ''); }).filter(Boolean).slice(0, 6);
+}
+
+function gradeCls(g){
+  if (g === 'VIP') return 'g-vip';
+  if (g === '가족') return 'g-fam';
+  if (g === '지인') return 'g-ji';
+  if (g === '가망') return 'g-wait';
+  return 'g-gen';
+}
+
+/* =========================================================
+   렌더링
+   ========================================================= */
+function renderHeader(){
+  var t = todayUTC();
+  $('#todayLine').textContent = '📅 오늘 · ' + fmtYMDW(t);
+  var n = 0;
+  state.customers.forEach(function(c){
+    var d = derive(c, t);
+    if ((d.sangDday != null && d.sangDday <= 60) || (d.renewDday != null && d.renewDday >= 0 && d.renewDday <= 30) || d.birthdayThisMonth || d.needContact) n++;
+  });
+  $('#heroCount').textContent = String(n);
+}
+
+function renderKpis(){
+  var t = todayUTC();
+  var cnt = { all: state.customers.length, age:0, renew:0, birth:0, contact:0 };
+  state.customers.forEach(function(c){
+    var d = derive(c, t);
+    if (matchFilter(d, 'age')) cnt.age++;
+    if (matchFilter(d, 'renew')) cnt.renew++;
+    if (matchFilter(d, 'birth')) cnt.birth++;
+    if (matchFilter(d, 'contact')) cnt.contact++;
+  });
+  $('#kpi-age').textContent = cnt.age;
+  $('#kpi-renew').textContent = cnt.renew;
+  $('#kpi-birth').textContent = cnt.birth;
+  $('#kpi-contact').textContent = cnt.contact;
+  $('#c-all').textContent = cnt.all;
+  $('#c-age').textContent = cnt.age;
+  $('#c-renew').textContent = cnt.renew;
+  $('#c-birth').textContent = cnt.birth;
+  $('#c-contact').textContent = cnt.contact;
+
+  $$('#filterChips .chip').forEach(function(el){
+    el.classList.toggle('is-active', el.getAttribute('data-filter') === state.filter);
+  });
+  $$('.kpi').forEach(function(el){
+    var on = el.getAttribute('data-filter') === state.filter;
+    el.classList.toggle('is-active', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function pill(text, cls){ return '<span class="pill ' + cls + '">' + esc(text) + '</span>'; }
+
+function sangPill(d){
+  if (d.sangDday == null) return '';
+  var cls = d.sangDday <= 30 ? 'p-urg' : (d.sangDday <= 60 ? 'p-warn' : 'p-norm');
+  return pill(ddayText(d.sangDday), cls);
+}
+function renewPill(d){
+  if (d.renewDday == null) return '';
+  var n = d.renewDday, text, cls;
+  if (n < 0) { text = 'D+' + Math.abs(n) + ' 지남'; cls = 'p-over'; }
+  else if (n === 0) { text = '오늘 만기'; cls = 'p-urg'; }
+  else if (n <= 30) { text = ddayText(n); cls = 'p-urg'; }
+  else if (n <= 60) { text = ddayText(n); cls = 'p-warn'; }
+  else { text = ddayText(n); cls = 'p-norm'; }
+  return pill(text, cls);
+}
+function birthPill(d){
+  if (d.nextBirthDday == null) return '';
+  if (d.nextBirthDday === 0) return pill('오늘 🎉', 'p-party');
+  var cls = d.birthdayThisMonth ? 'p-party' : (d.nextBirthDday <= 30 ? 'p-warn' : 'p-norm');
+  return pill(ddayText(d.nextBirthDday), cls);
+}
+
+function contactShort(d){
+  if (d.contactDays == null) return '<span class="pill p-urg">기록 없음</span>';
+  var cls = d.contactDays >= 30 ? 'p-warn' : 'p-norm';
+  return pill(d.contactDays === 0 ? '오늘' : d.contactDays + '일 전', cls);
+}
+
+function tableRowHTML(c, d){
+  var st = statusOf(d);
+  var tags = splitTags(c.tags);
+  var hot = (st.key !== 'ok' && st.key !== 'contact') ? ' is-hot' : '';
+  var nameCell =
+    '<td class="c-name">' +
+      '<div class="nm-line"><span class="nm">' + esc(c.name) + '</span>' + (c.sample ? '<span class="sample-tag">샘플</span>' : '') + '</div>' +
+      '<div class="nm-meta"><span class="gchip ' + gradeCls(c.grade) + '">' + esc(c.grade) + '</span>' +
+        tags.slice(0, 2).map(function(t){ return '<span class="tchip">#' + esc(t) + '</span>'; }).join('') +
+      '</div>' +
+      (c.memo ? '<div class="memo-line" title="' + esc(c.memo) + '">' + esc(c.memo) + '</div>' : '') +
+    '</td>';
+  var birthCell = c.birth
+    ? '<td><div class="dv">' + esc(c.birth) + '<span class="age">만 ' + d.age + '세</span></div><div class="sub">🎂 ' + fmtMD(d.nextBirthday) + ' ' + birthPill(d) + '</div></td>'
+    : '<td><span class="muted">미입력</span></td>';
+  var sangCell = d.sang != null
+    ? '<td><div class="dv">' + fmtKo(d.sang) + '</div><div class="sub">' + sangPill(d) + '</div></td>'
+    : '<td><span class="muted">미입력</span></td>';
+  var renewCell = d.renew != null
+    ? '<td><div class="dv">' + fmtKo(d.renew) + '</div><div class="sub">' + renewPill(d) + '</div></td>'
+    : '<td><span class="muted">미입력</span></td>';
+  var contactCell = '<td><div class="dv">' + (c.lastContact ? esc(c.lastContact) : '—') + '</div><div class="sub">' + contactShort(d) + '</div></td>';
+  var statusCell = '<td><span class="status ' + st.cls + '">' + st.label + '</span></td>';
+  var actionCell =
+    '<td><div class="row-actions">' +
+      '<button type="button" class="btn btn-gold btn-sm" data-action="write" data-id="' + c.id + '">✍️ 문자</button>' +
+      '<button type="button" class="btn btn-em btn-sm" data-action="contact-done" data-id="' + c.id + '">📞 연락 완료</button>' +
+      '<button type="button" class="icon-btn" data-action="edit" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 수정" title="수정">✏️</button>' +
+      '<button type="button" class="icon-btn" data-action="delete" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 삭제" title="삭제">🗑️</button>' +
+    '</div></td>';
+  return '<tr class="' + hot.trim() + '">' + nameCell + birthCell + sangCell + renewCell + contactCell + statusCell + actionCell + '</tr>';
+}
+
+function cardHTML(c, d){
+  var st = statusOf(d);
+  var tags = splitTags(c.tags);
+  var hot = (st.key !== 'ok' && st.key !== 'contact') ? ' is-hot' : '';
+  var birthV = c.birth ? (esc(c.birth) + ' <span class="age">만 ' + d.age + '세</span>') : '<span class="muted">미입력</span>';
+  var bdayV = c.birth ? ('🎂 ' + fmtMD(d.nextBirthday) + ' ' + birthPill(d)) : '<span class="muted">—</span>';
+  var sangV = d.sang != null ? (fmtKo(d.sang) + ' ' + sangPill(d)) : '<span class="muted">미입력</span>';
+  var renewV = d.renew != null ? (fmtKo(d.renew) + ' ' + renewPill(d)) : '<span class="muted">미입력</span>';
+  var contactV = c.lastContact ? (esc(c.lastContact) + ' ' + contactShort(d)) : contactShort(d);
+  return '<article class="ccard' + hot + '">' +
+    '<div class="cc-top">' +
+      '<div class="nm-line"><span class="nm">' + esc(c.name) + '</span>' +
+        (c.sample ? '<span class="sample-tag">샘플</span>' : '') +
+        '<span class="gchip ' + gradeCls(c.grade) + '">' + esc(c.grade) + '</span>' +
+        tags.slice(0, 3).map(function(t){ return '<span class="tchip">#' + esc(t) + '</span>'; }).join('') +
+      '</div>' +
+      '<span class="status ' + st.cls + '">' + st.label + '</span>' +
+    '</div>' +
+    '<div class="cc-grid">' +
+      '<div class="cc-cell"><span class="k">생년월일</span><span class="v">' + birthV + '</span></div>' +
+      '<div class="cc-cell"><span class="k">생일</span><span class="v">' + bdayV + '</span></div>' +
+      '<div class="cc-cell"><span class="k">상령일</span><span class="v">' + sangV + '</span></div>' +
+      '<div class="cc-cell"><span class="k">갱신 · 만기</span><span class="v">' + renewV + '</span></div>' +
+      '<div class="cc-cell"><span class="k">마지막 연락</span><span class="v">' + contactV + '</span></div>' +
+    '</div>' +
+    (c.memo ? '<p class="cc-memo">📝 ' + esc(c.memo) + '</p>' : '') +
+    '<div class="cc-actions">' +
+      '<button type="button" class="btn btn-gold btn-sm" data-action="write" data-id="' + c.id + '">✍️ 문자 쓰기</button>' +
+      '<button type="button" class="btn btn-em btn-sm" data-action="contact-done" data-id="' + c.id + '">📞 연락 완료</button>' +
+      '<button type="button" class="icon-btn" data-action="edit" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 수정">✏️</button>' +
+      '<button type="button" class="icon-btn" data-action="delete" data-id="' + c.id + '" aria-label="' + esc(c.name) + ' 삭제">🗑️</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderList(){
+  var t = todayUTC();
+  var q = state.query.trim().toLowerCase();
+  var all = state.customers.map(function(c){ return { c:c, d:derive(c, t) }; });
+  var filtered = all.filter(function(x){ return matchFilter(x.d, state.filter) && matchesQuery(x.c, q); });
+  sortList(filtered);
+
+  var rowsHtml = filtered.map(function(x){ return tableRowHTML(x.c, x.d); }).join('');
+  var cardsHtml = filtered.map(function(x){ return cardHTML(x.c, x.d); }).join('');
+  $('#custBody').innerHTML = rowsHtml;
+  $('#custCards').innerHTML = cardsHtml;
+
+  var total = state.customers.length, shown = filtered.length;
+  $('#listCount').textContent = (shown === total) ? ('고객 ' + total + '명') : ('고객 ' + total + '명 중 ' + shown + '명 표시');
+
+  var empty = shown === 0;
+  $('#emptyState').hidden = !empty;
+  $('#tableWrap').hidden = empty;
+  $('#custCards').hidden = empty;
+  if (empty) {
+    if (total === 0) $('#emptyMsg').textContent = '아직 등록한 고객이 없어요. [＋ 고객 추가]로 첫 고객을 등록해 보세요.';
+    else if (q) $('#emptyMsg').textContent = '검색어에 맞는 고객이 없어요.';
+    else $('#emptyMsg').textContent = '이 조건에 맞는 고객이 지금은 없어요.';
+  }
+}
+
+/* ---------- 1초 문자 생성기 ---------- */
+function smsBytes(s){
+  var b = 0;
+  for (var i = 0; i < s.length; i++) {
+    var code = s.charCodeAt(i);
+    if (code <= 0x7f) b += 1;
+    else if (code >= 0xd800 && code <= 0xdbff) { b += 3; i++; }
+    else b += 2;
+  }
+  return b;
+}
+
+function buildText(cust, customName, sitId, toneId){
+  var today = todayUTC();
+  var d = cust ? derive(cust, today) : null;
+  var name = cust ? cust.name : ((customName || '').trim() || '고객');
+  var tpl = (TEMPLATES[sitId] && TEMPLATES[sitId][toneId]) ? TEMPLATES[sitId][toneId] : TEMPLATES.hello.polite;
+  var hasBirthNeeded = /\{(생일|상령일|상령D)\}/.test(tpl);
+  var hasRenewNeeded = /\{(갱신일|갱신D)\}/.test(tpl);
+  var map = {
+    '{이름}': name,
+    '{호칭}': name + ' 님',
+    '{서명}': getSign()
+  };
+  var missing = [];
+  if (d && d.hasBirth) {
+    map['{생일}'] = fmtMD(d.thisBirthday);
+    map['{상령일}'] = fmtKoW(d.sang);
+    map['{상령D}'] = ddayText(d.sangDday);
+  } else if (hasBirthNeeded) {
+    missing.push(cust ? '생년월일' : '생일/상령일');
+  }
+  if (d && d.renew != null) {
+    map['{갱신일}'] = fmtKoW(d.renew);
+    map['{갱신D}'] = ddayText(d.renewDday);
+  } else if (hasRenewNeeded) {
+    missing.push(cust ? '갱신/만기일' : '갱신/만기일');
+  }
+  var text = tpl.replace(/\{[^{}]+\}/g, function(m){ return (m in map) ? map[m] : m; });
+  return { text: text, missing: missing, hasMissingDate: missing.length > 0 };
+}
+
+function genCustomer(scope){
+  var g = state[scope];
+  if (!g.customerId) return null;
+  for (var i = 0; i < state.customers.length; i++) if (state.customers[i].id === g.customerId) return state.customers[i];
+  return null;
+}
+
+function renderGenerator(scope){
+  var g = state[scope];
+  var el = GEN_EL[scope];
+  var cust = genCustomer(scope);
+  var sitEl = $(el.sit), toneEl = $(el.tone);
+  if (!sitEl || !toneEl) return;
+
+  sitEl.innerHTML = SITUATIONS.map(function(s){
+    var on = g.situation === s.id;
+    return '<button type="button" class="pick' + (on ? ' is-on' : '') + '" data-action="gen-sit" data-scope="' + scope + '" data-id="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + s.label + '</button>';
+  }).join('');
+  toneEl.innerHTML = TONES.map(function(t){
+    var on = g.tone === t.id;
+    return '<button type="button" class="seg' + (on ? ' is-on' : '') + '" data-action="gen-tone" data-scope="' + scope + '" data-id="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + t.label + '</button>';
+  }).join('');
+
+  var res = buildText(cust, g.customName, g.situation, g.tone);
+  if (typeof g.text !== 'string') g.text = res.text;
+  var ta = $(el.text);
+  if (ta.value !== g.text) ta.value = g.text;
+
+  var warn = $(el.warn);
+  if (res.hasMissingDate) {
+    warn.hidden = false;
+    if (!cust) {
+      warn.textContent = '⚠️ 직접 입력 모드예요. ' + missingLabel(res.missing) + ' 자리는 직접 채워 주세요. 고객을 선택하면 날짜가 자동으로 들어갑니다.';
+    } else {
+      warn.textContent = '⚠️ ' + missingLabel(res.missing) + ' 정보가 없어 날짜 자리를 채우지 못했어요. 고객 정보를 입력하거나 문구를 직접 고쳐 주세요.';
+    }
+  } else {
+    warn.hidden = true;
+    warn.textContent = '';
+  }
+  updateGenMeta(scope);
+
+  var doneBtn = $(el.done);
+  if (doneBtn) {
+    if (!cust) {
+      doneBtn.disabled = true;
+      doneBtn.textContent = '✅ 연락 완료 기록';
+    } else {
+      doneBtn.disabled = false;
+      doneBtn.textContent = (cust.lastContact === isoOf(todayUTC())) ? '✅ 오늘 연락 완료로 기록됨' : '✅ 연락 완료 기록';
+    }
+  }
+  if (scope === 'gen') {
+    var cw = $('#genCustomWrap');
+    if (cw) cw.hidden = !!g.customerId;
+  }
+}
+
+function missingLabel(arr){
+  var set = {};
+  arr.forEach(function(x){ set[x] = 1; });
+  return Object.keys(set).join('·');
+}
+
+function updateGenMeta(scope){
+  var el = GEN_EL[scope];
+  var ta = $(el.text);
+  var meta = $(el.meta);
+  if (!ta || !meta) return;
+  var text = ta.value || '';
+  var bytes = smsBytes(text);
+  var type = bytes <= 90 ? 'SMS 1건 기준' : (bytes <= 2000 ? 'LMS(장문) 기준' : '분할 발송 기준');
+  meta.textContent = text.length + '자 · 예상 ' + bytes + '바이트 · ' + type;
+}
+
+function renderGenCustomerSelect(){
+  var sel = $('#genCustomer');
+  if (!sel) return;
+  var sorted = state.customers.slice().sort(function(a, b){ return a.name.localeCompare(b.name, 'ko'); });
+  var html = '<option value="">✍️ 직접 입력 (고객 정보 없이)</option>' + sorted.map(function(c){
+    return '<option value="' + c.id + '">' + esc(c.name) + ' · ' + esc(c.grade) + '</option>';
+  }).join('');
+  var cur = state.gen.customerId || '';
+  if (cur && !genCustomer('gen')) { cur = ''; state.gen.customerId = ''; state.gen.text = null; }
+  sel.innerHTML = html;
+  sel.value = cur;
+  var cn = $('#genCustomName');
+  if (cn) cn.value = state.gen.customName || '';
+}
+
+function renderView(){
+  var isBoard = state.view === 'board';
+  $('#view-board').hidden = !isBoard;
+  $('#view-writer').hidden = isBoard;
+  $('#tab-board').classList.toggle('is-active', isBoard);
+  $('#tab-writer').classList.toggle('is-active', !isBoard);
+}
+
+function renderAll(){
+  renderHeader();
+  renderKpis();
+  renderList();
+  renderGenCustomerSelect();
+  renderGenerator('gen');
+  if (!$('#m-sms').hidden) renderGenerator('msm');
+}
+
+/* =========================================================
+   토스트 · 모달
+   ========================================================= */
+var toastTimer = null;
+function toast(msg){
+  var el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+}
+
+function openModal(id){
+  lastFocus = document.activeElement;
+  var ov = $('#' + id);
+  if (!ov) return;
+  ov.hidden = false;
+  document.body.style.overflow = 'hidden';
+  var m = ov.querySelector('.modal');
+  if (m) setTimeout(function(){ try { m.focus(); } catch (e) {} }, 30);
+}
+function closeModal(id){
+  var ov = $('#' + id);
+  if (!ov) return;
+  ov.hidden = true;
+  if (!document.querySelector('.overlay:not([hidden])')) document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+}
+function closeAllModals(){
+  $$('.overlay').forEach(function(ov){ ov.hidden = true; });
+  document.body.style.overflow = '';
+}
+function anyModalOpen(){
+  return !!document.querySelector('.overlay:not([hidden])');
+}
+function askConfirm(opt){
+  pendingConfirm = opt.onOk;
+  $('#cf-title').textContent = opt.title || '확인';
+  $('#cf-msg').textContent = opt.msg || '';
+  var ok = $('#cf-ok');
+  ok.textContent = opt.okLabel || '확인';
+  ok.className = 'btn ' + (opt.okCls || 'btn-danger');
+  $('#cf-cancel').textContent = opt.cancelLabel || '취소';
+  openModal('m-confirm');
+}
+
+/* =========================================================
+   고객 추가/수정/삭제
+   ========================================================= */
+function fillGradeSelect(){
+  var sel = $('#f-grade');
+  sel.innerHTML = GRADES.map(function(g){ return '<option value="' + g + '">' + g + '</option>'; }).join('');
+}
+
+function openCustomerForm(id){
+  var c = id ? state.customers.filter(function(x){ return x.id === id; })[0] : null;
+  state.editingId = c ? c.id : null;
+  $('#f-title').textContent = c ? '고객 정보 수정' : '고객 추가';
+  $('#f-sub').textContent = c ? '내용을 고치면 상령일·D-Day가 바로 다시 계산됩니다.' : '이름과 생년월일만 넣어도 상령일·만나이·D-Day가 자동 계산됩니다.';
+  $('#f-name').value = c ? c.name : '';
+  $('#f-grade').value = c ? c.grade : '일반';
+  $('#f-phone').value = c ? c.phone : '';
+  $('#f-birth').value = c ? c.birth : '';
+  $('#f-renew').value = c ? c.renewDate : '';
+  $('#f-last').value = c ? c.lastContact : '';
+  $('#f-memo').value = c ? c.memo : '';
+  $('#f-tags').value = c ? c.tags : '';
+  $('#f-delete').hidden = !c;
+  $('#f-name-err').hidden = true;
+  $('#f-name').style.borderColor = '';
+  updateFormPreview();
+  openModal('m-customer');
+  setTimeout(function(){ try { $('#f-name').focus(); } catch (e) {} }, 60);
+}
+
+function updateFormPreview(){
+  var birth = $('#f-birth').value;
+  var renew = $('#f-renew').value;
+  var el = $('#f-preview');
+  if (!birth && !renew) { el.textContent = ''; return; }
+  var d = derive({ birth: birth, renewDate: renew, lastContact: '' }, todayUTC());
+  var parts = [];
+  if (d.hasBirth) {
+    parts.push('만 ' + d.age + '세');
+    parts.push('🎂 다음 생일 ' + fmtMD(d.nextBirthday) + ' (' + ddayText(d.nextBirthDday) + ')');
+    parts.push('🔥 상령일 ' + fmtKo(d.sang) + ' (' + ddayText(d.sangDday) + ')');
+  }
+  if (d.renew != null) {
+    parts.push('⏰ 갱신 ' + fmtKo(d.renew) + ' (' + (d.renewDday >= 0 ? ddayText(d.renewDday) : 'D+' + Math.abs(d.renewDday) + ' 지남') + ')');
+  }
+  el.textContent = parts.join('  ·  ');
+}
+
+function saveCustomerForm(){
+  var name = $('#f-name').value.trim();
+  var errEl = $('#f-name-err');
+  if (!name) {
+    errEl.textContent = '이름을 입력해 주세요.';
+    errEl.hidden = false;
+    $('#f-name').style.borderColor = 'var(--red)';
+    $('#f-name').focus();
+    return;
+  }
+  errEl.hidden = true;
+  $('#f-name').style.borderColor = '';
+
+  var birth = $('#f-birth').value ? normDate($('#f-birth').value) : '';
+  if ($('#f-birth').value && !birth) { toast('생년월일 형식이 올바르지 않아요.'); $('#f-birth').focus(); return; }
+  if (birth && parseISO(birth) > todayUTC()) { toast('생년월일은 오늘 이후일 수 없어요.'); $('#f-birth').focus(); return; }
+  var renewDate = $('#f-renew').value ? normDate($('#f-renew').value) : '';
+  var lastContact = $('#f-last').value ? normDate($('#f-last').value) : '';
+  if (lastContact && parseISO(lastContact) > todayUTC()) { toast('마지막 연락일은 오늘 이후일 수 없어요.'); $('#f-last').focus(); return; }
+
+  var existing = null;
+  if (state.editingId) {
+    for (var i = 0; i < state.customers.length; i++) if (state.customers[i].id === state.editingId) existing = state.customers[i];
+  }
+  var cust = {
+    id: existing ? existing.id : uid(),
+    name: name,
+    grade: $('#f-grade').value || '일반',
+    phone: $('#f-phone').value.trim(),
+    birth: birth,
+    renewDate: renewDate,
+    lastContact: lastContact,
+    memo: $('#f-memo').value.trim(),
+    tags: $('#f-tags').value.trim(),
+    sample: existing ? !!existing.sample : false,
+    createdAt: existing ? existing.createdAt : Date.now()
+  };
+  if (existing && existing.sid) cust.sid = existing.sid;
+
+  if (existing) {
+    state.customers = state.customers.map(function(x){ return x.id === cust.id ? cust : x; });
+  } else {
+    state.customers = state.customers.concat([cust]);
+  }
+  saveState();
+  closeModal('m-customer');
+  renderAll();
+  toast((existing ? '수정' : '추가') + ' 완료 — ' + cust.name + ' 님 정보를 저장했어요 ✅');
+}
+
+function askDeleteCustomer(id){
+  var c = state.customers.filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  askConfirm({
+    title: '고객 삭제',
+    msg: '[' + c.name + '] 고객을 이 목록에서 삭제할까요? 삭제한 내용은 되돌릴 수 없어요.',
+    okLabel: '삭제하기',
+    onOk: function(){
+      state.customers = state.customers.filter(function(x){ return x.id !== id; });
+      saveState();
+      closeModal('m-confirm');
+      closeModal('m-customer');
+      renderAll();
+      toast(c.name + ' 님을 삭제했어요.');
+    }
+  });
+}
+
+function markContactDone(id, scope){
+  var c = state.customers.filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  c.lastContact = isoOf(todayUTC());
+  saveState();
+  renderAll();
+  toast(c.name + ' 님을 오늘(' + c.lastContact + ') 연락 완료로 기록했어요 ✅');
+  if (scope) renderGenerator(scope);
+}
+
+/* =========================================================
+   1초 문자 모달 · 생성기 동작
+   ========================================================= */
+function suggestSituation(d){
+  if (d.sangDday != null && d.sangDday <= 60 && !d.birthdayThisMonth) return 'ageup';
+  if (d.birthdayThisMonth) return 'birthday';
+  if (d.renewDday != null && d.renewDday >= 0 && d.renewDday <= 30) return 'renew';
+  if (d.sangDday != null && d.sangDday <= 60) return 'ageup';
+  if (d.needContact) return 'hello';
+  return 'hello';
+}
+
+function openSmsModal(id){
+  var c = state.customers.filter(function(x){ return x.id === id; })[0];
+  if (!c) return;
+  var d = derive(c, todayUTC());
+  state.msm = { customerId: id, situation: suggestSituation(d), tone: 'polite', text: null };
+  $('#msmCustInfo').textContent = c.name + ' 님 · ' + c.grade + (c.phone ? ' · ' + c.phone : ' · 연락처 없음') + (c.birth ? ' · 생년월일 ' + c.birth : '');
+  renderGenerator('msm');
+  openModal('m-sms');
+}
+
+function openSettings(){
+  $('#set-sender').value = state.settings.senderName || '';
+  updateSettingsPreview();
+  openModal('m-settings');
+}
+function updateSettingsPreview(){
+  var v = $('#set-sender').value.trim();
+  $('#set-preview').textContent = '문자 끝에 붙는 서명: "— ' + (v ? v + ' 드림' : '담당 설계사 드림') + '"';
+}
+function saveSettings(){
+  var v = $('#set-sender').value.trim();
+  state.settings.senderName = v || DEFAULT_SETTINGS.senderName;
+  saveState();
+  closeModal('m-settings');
+  renderAll();
+  toast('서명을 저장했어요. 이제 새 문자에 "' + getSign() + '"이(가) 들어갑니다 ✅');
+}
+
+function copyText(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(function(){ toast('📋 문자 내용을 복사했어요. 문자 앱에 붙여넣어 보내세요 ✅'); }, function(){ fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  toast(ok ? '📋 문자 내용을 복사했어요. 문자 앱에 붙여넣어 보내세요 ✅' : '복사가 잘 안 됐어요. 문구를 길게 눌러 직접 복사해 주세요.');
+}
+
+function openSmsApp(scope){
+  var g = state[scope];
+  var el = GEN_EL[scope];
+  var text = ($(el.text).value || '').trim();
+  if (!text) { toast('먼저 문자 내용을 만들어 주세요.'); return; }
+  var cust = genCustomer(scope);
+  var num = cust && cust.phone ? cust.phone.replace(/[^0-9+]/g, '') : '';
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var href;
+  if (isIOS) href = 'sms:' + (num || '') + (num ? '&' : '&') + 'body=' + encodeURIComponent(text);
+  else href = 'sms:' + (num || '') + '?body=' + encodeURIComponent(text);
+  try { window.location.href = href; } catch (e) {}
+  if (num) toast('📨 문자 앱을 여는 중… 안 열리면 [문자 복사] 후 문자 앱에 붙여넣어 주세요.');
+  else toast('연락처가 없어 수신자를 직접 선택해야 해요. [문자 복사]로 내용을 먼저 복사해 두세요.');
+}
+
+/* =========================================================
+   CSV / JSON
+   ========================================================= */
+function downloadBlob(filename, blob){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1200);
+}
+
+function csvEscape(v){
+  var s = String(v == null ? '' : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function exportCSV(){
+  var headers = ['이름','등급','연락처','생년월일','갱신만기일','마지막연락일','메모','태그'];
+  var lines = [headers.join(',')];
+  state.customers.forEach(function(c){
+    lines.push([c.name, c.grade, c.phone, c.birth, c.renewDate, c.lastContact, c.memo, c.tags].map(csvEscape).join(','));
+  });
+  var csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  downloadBlob('fc-customer-care-' + isoOf(todayUTC()) + '.csv', blob);
+  toast('⬇️ 엑셀(CSV) 파일로 내보냈어요 — ' + state.customers.length + '명 · 엑셀에서 바로 열립니다 ✅');
+}
+
+function parseCSV(text){
+  text = String(text || '').replace(/^\uFEFF/, '');
+  var rows = [], row = [], cur = '', inQ = false, i, ch;
+  for (i = 0; i < text.length; i++) {
+    ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false;
+      } else cur += ch;
+    } else if (ch === '"') {
+      inQ = true;
+    } else if (ch === ',') {
+      row.push(cur); cur = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); cur = '';
+      if (row.some(function(x){ return String(x).trim() !== ''; })) rows.push(row);
+      row = [];
+    } else cur += ch;
+  }
+  if (cur !== '' || row.length) {
+    row.push(cur);
+    if (row.some(function(x){ return String(x).trim() !== ''; })) rows.push(row);
+  }
+  return rows;
+}
+
+var HEADER_MAP = {
+  '이름':'name', '성명':'name', '고객명':'name', 'name':'name',
+  '등급':'grade', '관계':'grade', '관계등급':'grade', 'grade':'grade', '구분':'grade',
+  '연락처':'phone', '전화번호':'phone', '휴대폰':'phone', 'phone':'phone',
+  '생년월일':'birth', '생일':'birth', 'birth':'birth',
+  '갱신만기일':'renewDate', '갱신일':'renewDate', '만기일':'renewDate', '갱신/만기일':'renewDate', '갱신·만기일':'renewDate', 'renewdate':'renewDate',
+  '마지막연락일':'lastContact', '마지막연락':'lastContact', '연락일':'lastContact', 'lastcontact':'lastContact',
+  '메모':'memo', 'memo':'memo',
+  '태그':'tags', 'tags':'tags'
+};
+
+function csvRowsToCustomers(rows){
+  if (!rows.length) return [];
+  var header = rows[0].map(function(h){ return String(h).replace(/\s+/g, '').toLowerCase(); });
+  var cols = header.map(function(h){ return HEADER_MAP[h] || ''; });
+  var out = [];
+  for (var r = 1; r < rows.length; r++) {
+    var row = rows[r], obj = {};
+    for (var ci = 0; ci < cols.length; ci++) {
+      if (cols[ci]) obj[cols[ci]] = row[ci] == null ? '' : row[ci];
+    }
+    if (!String(obj.name || '').trim()) continue;
+    var c = sanitizeCustomer({ name: obj.name, grade: (GRADES.indexOf(String(obj.grade || '').trim()) >= 0 ? String(obj.grade).trim() : ''), phone: obj.phone, birth: obj.birth, renewDate: obj.renewDate, lastContact: obj.lastContact, memo: obj.memo, tags: obj.tags });
+    if (c) { c.sample = false; delete c.sid; out.push(c); }
+  }
+  return out;
+}
+
+function handleCsvFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var text = String(reader.result || '');
+    var rows = parseCSV(text);
+    if (rows.length < 2) { toast('CSV 파일에 불러올 고객 행이 없어요. (첫 줄은 머리글, 두 번째 줄부터 고객)'); return; }
+    var list = csvRowsToCustomers(rows);
+    if (!list.length) { toast('CSV에서 이름 열을 찾지 못했어요. [엑셀(CSV) 내보내기]로 만든 파일 형식을 확인해 주세요.'); return; }
+    pendingImport = list;
+    $('#imp-title').textContent = '📄 엑셀(CSV) 불러오기';
+    $('#imp-sub').textContent = '파일: ' + file.name;
+    $('#imp-msg').textContent = '고객 ' + list.length + '명을 읽었어요. 어떻게 반영할까요? [기존 고객에 추가]는 현재 ' + state.customers.length + '명을 그대로 두고 더하고, [기존 목록을 교체]는 현재 목록을 읽은 내용으로 바꿉니다.';
+    openModal('m-import');
+  };
+  reader.onerror = function(){ toast('파일을 읽지 못했어요. 다시 시도해 주세요.'); };
+  reader.readAsText(file, 'utf-8');
+}
+
+function importMerge(){
+  if (!pendingImport) return;
+  state.customers = state.customers.concat(pendingImport);
+  pendingImport = null;
+  saveState();
+  closeModal('m-import');
+  renderAll();
+  toast('고객을 추가(병합)했어요 — 현재 ' + state.customers.length + '명 ✅');
+}
+function importReplace(){
+  if (!pendingImport) return;
+  state.customers = pendingImport.slice();
+  pendingImport = null;
+  saveState();
+  closeModal('m-import');
+  renderAll();
+  toast('기존 목록을 교체했어요 — 현재 ' + state.customers.length + '명 ✅');
+}
+
+function jsonBackup(){
+  var payload = {
+    app: 'doyulfather-fc-crm',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    settings: state.settings,
+    customers: state.customers
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  downloadBlob('fc-customer-care-backup-' + isoOf(todayUTC()) + '.json', blob);
+  toast('🗂️ JSON 전체 백업 파일을 저장했어요 — 고객 ' + state.customers.length + '명 + 서명 설정 ✅');
+}
+
+function handleJsonFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try { data = JSON.parse(String(reader.result || '')); } catch (e) { toast('JSON 파일을 읽지 못했어요. 백업 파일이 맞는지 확인해 주세요.'); return; }
+    if (!data || !Array.isArray(data.customers)) { toast('백업 파일 형식이 아니에요. [JSON 전체 백업]으로 만든 파일을 선택해 주세요.'); return; }
+    var list = data.customers.map(sanitizeCustomer).filter(Boolean);
+    pendingJson = { customers: list, settings: data.settings && typeof data.settings === 'object' ? { senderName: String(data.settings.senderName || DEFAULT_SETTINGS.senderName).trim() || DEFAULT_SETTINGS.senderName } : null };
+    askConfirm({
+      title: '📥 JSON 백업 복원',
+      msg: '백업 파일의 고객 ' + list.length + '명으로 현재 데이터(' + state.customers.length + '명)를 바꿀까요? 현재 데이터는 되돌릴 수 없어요.',
+      okLabel: '복원하기',
+      okCls: 'btn-navy',
+      onOk: function(){
+        state.customers = pendingJson.customers;
+        if (pendingJson.settings) state.settings = pendingJson.settings;
+        pendingJson = null;
+        saveState();
+        closeModal('m-confirm');
+        renderAll();
+        toast('백업에서 복원했어요 — 고객 ' + state.customers.length + '명 ✅');
+      }
+    });
+  };
+  reader.onerror = function(){ toast('파일을 읽지 못했어요. 다시 시도해 주세요.'); };
+  reader.readAsText(file, 'utf-8');
+}
+
+function clearSamples(){
+  var before = state.customers.length;
+  state.customers = state.customers.filter(function(c){ return !c.sample; });
+  var removed = before - state.customers.length;
+  if (!removed) { toast('지울 가상 샘플 고객이 없어요.'); return; }
+  saveState();
+  renderAll();
+  toast('가상 샘플 고객 ' + removed + '명을 지웠어요. 이제 실제 고객만 남았어요.');
+}
+
+function reloadSamples(){
+  var samples = makeSamples(todayUTC());
+  var have = {};
+  state.customers.forEach(function(c){ if (c.sample && c.sid) have[c.sid] = true; });
+  var add = samples.filter(function(s){ return !have[s.sid]; });
+  if (!add.length) { toast('가상 샘플 고객 5명이 이미 모두 들어 있어요.'); return; }
+  state.customers = state.customers.concat(add);
+  saveState();
+  renderAll();
+  toast('가상 샘플 고객 ' + add.length + '명을 다시 불러왔어요.');
+}
+
+function resetAll(){
+  askConfirm({
+    title: '⚠️ 전체 데이터 초기화',
+    msg: '이 브라우저에 저장된 모든 고객 데이터(' + state.customers.length + '명)와 서명 설정을 지웁니다. 되돌릴 수 없어요. 먼저 CSV 또는 JSON 백업을 해 두셨나요?',
+    okLabel: '전체 초기화',
+    onOk: function(){
+      state.customers = [];
+      state.settings = { senderName: DEFAULT_SETTINGS.senderName };
+      state.gen = { customerId: '', customName: '', situation: 'hello', tone: 'polite', text: null };
+      state.filter = 'all';
+      state.query = '';
+      $('#q').value = '';
+      saveState();
+      closeModal('m-confirm');
+      renderAll();
+      toast('모든 데이터를 지웠어요. 이 브라우저에는 이제 아무 고객 정보도 남아 있지 않습니다.');
+    }
+  });
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+function setView(v){
+  state.view = v;
+  renderView();
+  if (v === 'writer') renderGenerator('gen');
+  window.scrollTo(0, 0);
+}
+
+function setFilter(f, doScroll){
+  state.filter = f;
+  renderKpis();
+  renderList();
+  if (doScroll) {
+    var sec = $('#listSection');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+function onClick(e){
+  var t = e.target.closest ? e.target.closest('[data-action]') : null;
+  if (!t) return;
+  var act = t.getAttribute('data-action');
+  var id = t.getAttribute('data-id');
+  var scope = t.getAttribute('data-scope');
+
+  if (act === 'set-view') { setView(t.getAttribute('data-view')); return; }
+  if (act === 'set-filter') { setFilter(t.getAttribute('data-filter'), t.getAttribute('data-scroll') === 'list'); return; }
+  if (act === 'open-add') { openCustomerForm(null); return; }
+  if (act === 'edit') { openCustomerForm(id); return; }
+  if (act === 'delete') { askDeleteCustomer(id); return; }
+  if (act === 'ask-delete') { if (state.editingId) askDeleteCustomer(state.editingId); return; }
+  if (act === 'save-customer') { saveCustomerForm(); return; }
+  if (act === 'write') { openSmsModal(id); return; }
+  if (act === 'contact-done') { markContactDone(id, null); return; }
+  if (act === 'open-settings') { openSettings(); return; }
+  if (act === 'save-settings') { saveSettings(); return; }
+  if (act === 'close-modal') { closeModal(t.getAttribute('data-modal')); return; }
+
+  if (act === 'set-today-field') {
+    var f1 = $('#' + t.getAttribute('data-field'));
+    if (f1) f1.value = isoOf(todayUTC());
+    updateFormPreview();
+    return;
+  }
+  if (act === 'clear-field') {
+    var f2 = $('#' + t.getAttribute('data-field'));
+    if (f2) f2.value = '';
+    updateFormPreview();
+    return;
+  }
+
+  if (act === 'gen-sit') {
+    state[scope].situation = id;
+    state[scope].text = null;
+    renderGenerator(scope);
+    return;
+  }
+  if (act === 'gen-tone') {
+    state[scope].tone = id;
+    state[scope].text = null;
+    renderGenerator(scope);
+    return;
+  }
+  if (act === 'gen-copy') {
+    copyText($(GEN_EL[scope].text).value || '');
+    return;
+  }
+  if (act === 'gen-sms') { openSmsApp(scope); return; }
+  if (act === 'gen-done') {
+    var c = genCustomer(scope);
+    if (!c) { toast('고객을 먼저 선택해 주세요.'); return; }
+    markContactDone(c.id, scope);
+    return;
+  }
+
+  if (act === 'export-csv') { exportCSV(); return; }
+  if (act === 'import-csv') { $('#fileCsv').click(); return; }
+  if (act === 'json-backup') { jsonBackup(); return; }
+  if (act === 'json-restore') { $('#fileJson').click(); return; }
+  if (act === 'import-merge') { importMerge(); return; }
+  if (act === 'import-replace') { importReplace(); return; }
+  if (act === 'clear-samples') { clearSamples(); return; }
+  if (act === 'reload-samples') { reloadSamples(); return; }
+  if (act === 'reset-all') { resetAll(); return; }
+  if (act === 'confirm-ok') {
+    var fn = pendingConfirm;
+    pendingConfirm = null;
+    if (typeof fn === 'function') fn();
+    return;
+  }
+}
+
+function onInput(e){
+  var id = e.target && e.target.id;
+  if (id === 'q') {
+    state.query = e.target.value || '';
+    renderList();
+    return;
+  }
+  if (id === 'genText' || id === 'msmText') {
+    var scope = id === 'genText' ? 'gen' : 'msm';
+    state[scope].text = e.target.value;
+    updateGenMeta(scope);
+    return;
+  }
+  if (id === 'genCustomName') {
+    state.gen.customName = e.target.value;
+    state.gen.text = null;
+    renderGenerator('gen');
+    return;
+  }
+  if (id === 'f-birth' || id === 'f-renew') { updateFormPreview(); return; }
+  if (id === 'set-sender') { updateSettingsPreview(); return; }
+  if (id === 'f-name') {
+    if (e.target.value.trim()) { $('#f-name-err').hidden = true; e.target.style.borderColor = ''; }
+    return;
+  }
+}
+
+function onChange(e){
+  var id = e.target && e.target.id;
+  if (id === 'sortSel') {
+    state.sort = e.target.value;
+    renderList();
+    return;
+  }
+  if (id === 'genCustomer') {
+    state.gen.customerId = e.target.value || '';
+    state.gen.text = null;
+    if (state.gen.customerId) {
+      var c = genCustomer('gen');
+      if (c) state.gen.situation = suggestSituation(derive(c, todayUTC()));
+    }
+    renderGenerator('gen');
+    return;
+  }
+  if (id === 'fileCsv') {
+    var f = e.target.files && e.target.files[0];
+    if (f) handleCsvFile(f);
+    e.target.value = '';
+    return;
+  }
+  if (id === 'fileJson') {
+    var f2 = e.target.files && e.target.files[0];
+    if (f2) handleJsonFile(f2);
+    e.target.value = '';
+    return;
+  }
+}
+
+function onKeyDown(e){
+  if (e.key === 'Escape' && anyModalOpen()) {
+    var open = $$('.overlay').filter(function(ov){ return !ov.hidden; });
+    if (open.length) closeModal(open[open.length - 1].id);
+  }
+}
+
+function onOverlayClick(e){
+  if (e.target && e.target.classList && e.target.classList.contains('overlay')) {
+    closeModal(e.target.id);
+  }
+}
+
+/* =========================================================
+   시작
+   ========================================================= */
+function init(){
+  fillGradeSelect();
+  loadState();
+  document.addEventListener('click', onClick);
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', onChange);
+  document.addEventListener('keydown', onKeyDown);
+  $$('.overlay').forEach(function(ov){ ov.addEventListener('mousedown', onOverlayClick); });
+  renderView();
+  renderAll();
+  if (!storageOK) {
+    toast('이 브라우저에서는 저장이 제한될 수 있어요. 새로고침하면 데이터가 사라질 수 있으니 CSV로 백업해 주세요.');
+  }
+  /* 테스트/외부 확인용 읽기 전용 훅 (데이터 조작 없음) */
+  window.__fcCrm = {
+    version: 1,
+    today: isoOf(todayUTC()),
+    derive: function(birth, renewDate){ return derive({ birth: birth || '', renewDate: renewDate || '', lastContact: '' }, todayUTC()); },
+    count: function(){ return state.customers.length; }
+  };
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
