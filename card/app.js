@@ -73,6 +73,14 @@
   var actionNote = $('actionNote');
   var toastEl = $('toast');
   var ctaTitle = $('cta-title');
+  var sampleAudio = $('sampleAudio');
+  var sampleBtn = $('sampleBtn');
+  var sampleBtnIcon = $('sampleBtnIcon');
+  var sampleBtnText = $('sampleBtnText');
+  var sampleFill = $('sampleFill');
+  var sampleTime = $('sampleTime');
+  var sampleTrackBar = $('sampleTrackBar');
+  var samplePlayer = $('samplePlayer');
   var modalEl = $('saveModal');
   var modalTitle = $('saveModalTitle');
   var modalDesc = $('saveModalDesc');
@@ -563,6 +571,72 @@
     b.textContent = label;
     ctaTitle.appendChild(b);
     ctaTitle.appendChild(document.createTextNode(' 이름 넣은 1분 맞춤 노래 어때요?'));
+  }
+
+  /* ── 9-1. 맞춤 노래 샘플 미니 플레이어 (15초 미리듣기) ── */
+  var SAMPLE_LABEL_PLAY = '실제 맞춤 노래 샘플 들어보기 (15초 미리듣기)';
+  var SAMPLE_LABEL_PAUSE = '일시정지';
+  var SAMPLE_LABEL_RESUME = '계속 듣기 (15초 미리듣기)';
+  var SAMPLE_LABEL_AGAIN = '다시 듣기 (15초 미리듣기)';
+
+  function sampleDur() {
+    var d = sampleAudio ? sampleAudio.duration : 0;
+    return (isFinite(d) && d > 0) ? d : 15;
+  }
+  function fmtSec(s) {
+    s = Math.max(0, Math.floor(s));
+    return '0:' + (s < 10 ? '0' : '') + s;
+  }
+  function syncSampleUI() {
+    if (!sampleAudio) return;
+    var d = sampleDur();
+    var total = Math.round(d);
+    var cur = sampleAudio.ended ? total : Math.min(total, Math.floor(sampleAudio.currentTime || 0));
+    var pct = Math.max(0, Math.min(100, ((sampleAudio.currentTime || 0) / d) * 100));
+    if (sampleFill) sampleFill.style.width = pct.toFixed(1) + '%';
+    if (sampleTime) sampleTime.textContent = fmtSec(cur) + ' / ' + fmtSec(total);
+    if (sampleTrackBar) sampleTrackBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+  function setSampleState(st) {
+    if (!sampleBtn) return;
+    var playing = st === 'playing';
+    samplePlayer.classList.toggle('is-playing', playing);
+    sampleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    sampleBtnIcon.textContent = playing ? '⏸' : '▶';
+    sampleBtnText.textContent = playing ? SAMPLE_LABEL_PAUSE
+      : st === 'paused' ? SAMPLE_LABEL_RESUME
+      : st === 'ended' ? SAMPLE_LABEL_AGAIN
+      : SAMPLE_LABEL_PLAY;
+  }
+  if (sampleAudio && sampleBtn) {
+    sampleBtn.addEventListener('click', function () {
+      if (sampleAudio.paused) {
+        if (sampleAudio.ended) { try { sampleAudio.currentTime = 0; } catch (e) {} }
+        var pr = sampleAudio.play();
+        if (pr && pr.catch) {
+          pr.catch(function () {
+            setSampleState('idle');
+            syncSampleUI();
+          });
+        }
+      } else {
+        sampleAudio.pause();
+      }
+    });
+    sampleAudio.addEventListener('play', function () { setSampleState('playing'); });
+    sampleAudio.addEventListener('pause', function () {
+      setSampleState(sampleAudio.ended ? 'ended' : 'paused');
+      syncSampleUI();
+    });
+    sampleAudio.addEventListener('ended', function () { setSampleState('ended'); syncSampleUI(); });
+    sampleAudio.addEventListener('timeupdate', syncSampleUI);
+    sampleAudio.addEventListener('loadedmetadata', syncSampleUI);
+    sampleAudio.addEventListener('error', function () {
+      setSampleState('idle');
+      var cap = $('sampleCaption');
+      if (cap) cap.textContent = '샘플을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.';
+    });
+    syncSampleUI();
   }
 
   /* ── 10. 토스트 / 모달 ─────────────────────────────── */

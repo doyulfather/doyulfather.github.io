@@ -433,6 +433,62 @@ a{ color:inherit; }
   font-size:15.5px; font-weight:600; line-height:1.55; color:rgba(255,240,215,.88); word-break:keep-all;
 }
 .cta-sub strong{ color:#ffd66e; font-weight:900; }
+
+/* ── 맞춤 노래 샘플 미리듣기 미니 플레이어 ─────────── */
+.sample-player{
+  margin:16px auto 0; max-width:540px; padding:12px 14px 11px;
+  border-radius:18px; text-align:center;
+  background:linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.06) 100%);
+  border:1.5px solid rgba(246,196,83,.58);
+  box-shadow:0 12px 26px -18px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.sample-btn{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; min-height:56px; margin:0; padding:10px 14px; border-radius:15px;
+  border:1.5px solid rgba(255,214,110,.92); cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,214,110,.26) 0%, rgba(246,196,83,.12) 100%);
+  color:#fff3d2; font-size:clamp(15.5px,4.5vw,18px); font-weight:900; letter-spacing:-.01em;
+  line-height:1.3; word-break:keep-all; text-align:left;
+  transition:background .15s, border-color .15s, transform .1s;
+  -webkit-tap-highlight-color:transparent;
+}
+.sample-btn:hover{ background:linear-gradient(180deg, rgba(255,214,110,.36) 0%, rgba(246,196,83,.18) 100%); }
+.sample-btn:active{ transform:scale(.985); }
+.sample-btn:focus-visible{ outline:3px solid #ffe9ad; outline-offset:3px; }
+.sample-btn-icon{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:36px; height:36px; border-radius:50%; padding-left:3px;
+  background:linear-gradient(180deg,#ffe184 0%,#ffc53d 50%,#f29a0c 100%);
+  color:#3a1d00; font-size:16px; font-weight:900; line-height:1;
+  box-shadow:0 6px 12px -6px rgba(255,150,30,.85), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.sample-player.is-playing .sample-btn-icon{ padding-left:0; }
+.sample-track{ display:flex; align-items:center; gap:10px; margin:11px 2px 0; }
+.sample-track-bar{
+  position:relative; flex:1 1 auto; height:8px; border-radius:999px; overflow:hidden;
+  background:rgba(255,255,255,.14); box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+}
+.sample-track-fill{
+  display:block; width:0%; height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#ffd66e 0%,#ffb02e 100%);
+  box-shadow:0 0 10px rgba(255,190,80,.55);
+  transition:width .12s linear;
+}
+.sample-time{
+  flex:0 0 auto; min-width:76px; text-align:right;
+  font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.01em;
+  color:rgba(255,240,215,.84);
+}
+.sample-caption{
+  margin:8px 2px 0; font-size:12.5px; font-weight:600; line-height:1.5;
+  color:rgba(255,240,215,.72); word-break:keep-all;
+}
+.sample-caption b{ color:#ffe2a0; font-weight:800; }
+.cta-sub-note{
+  margin:11px auto 0; max-width:560px;
+  font-size:14.5px; font-weight:700; line-height:1.5; color:rgba(255,240,215,.88); word-break:keep-all;
+}
+.cta-sub-note strong{ color:#ffd66e; font-weight:900; }
 .cta-btn{
   display:flex; align-items:center; justify-content:center;
   min-height:64px; margin:16px auto 0; max-width:540px; padding:10px 16px; border-radius:18px;
