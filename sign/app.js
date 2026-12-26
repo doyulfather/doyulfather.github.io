@@ -193,7 +193,7 @@
     return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
   }
 
-  /* "김창민" · "김 창민" → 성(관용 표기) + 이름(로마자) 분리 */
+  /* "김민수" · "김 민수" → 성(관용 표기) + 이름(로마자) 분리 */
   function splitKoreanName(raw) {
     var joined = raw.replace(/\s+/g, '');
     if (!joined) return null;
@@ -205,7 +205,7 @@
   }
 
   /**
-   * 한글 이름 → 영문 로마자 (이름 먼저 + 성, 예: 김창민 → "Changmin Kim")
+   * 한글 이름 → 영문 로마자 (이름 먼저 + 성, 예: 김민수 → "Minsoo Kim")
    * 이미 영문인 입력은 그대로 돌려준다.
    */
   function toEnglishName(raw) {
@@ -225,7 +225,7 @@
   }
 
   /**
-   * 한글 이름 → 이니셜 (이름 글자마다 첫 글자, 예: 김창민 → "CM", 김민수 → "MS")
+   * 한글 이름 → 이니셜 (이름 글자마다 첫 글자, 예: 김민수 → "MS", 박지영 → "JY")
    * 이미 영문인 입력은 그대로 돌려준다.
    */
   function toInitials(raw) {
@@ -314,15 +314,39 @@
       if (grow > 1.02) { size = size * grow; L = layout(size); }
     }
 
-    /* 세로 위치: 실제 잉크 범위(위·아래)로 가운데 정렬 */
-    ctx.font = fontSpec(style, size);
-    var m = ctx.measureText(text);
-    var asc = m.actualBoundingBoxAscent || size * 0.76;
-    var desc = m.actualBoundingBoxDescent || size * 0.24;
+    /* 상·하 여백: 위아래로 꼬리(플러리시)가 길게 뻗는 이니셜 스크립트(Mrs Saint Delafield,
+       Herr Von Muellerhoff 등)도 윗부분이 잘리지 않도록 0.12H / 0.10H 를 확보한다 */
+    var padTop = H * 0.12;
+    var padBottom = H * 0.10;
+    var usableH = H - padTop - padBottom;
+
+    function vMetrics(sz) {
+      ctx.font = fontSpec(style, sz);
+      var mm = ctx.measureText(text);
+      return {
+        asc: mm.actualBoundingBoxAscent || sz * 0.76,
+        desc: mm.actualBoundingBoxDescent || sz * 0.24
+      };
+    }
+
+    var v = vMetrics(size);
+    /* 잉크 높이(위+아래)가 세로 여유를 넘으면 글자 크기를 줄여서 맞춘다
+       (예: 이니셜 2자 'JY'·'SY'·'YH'·'YJ' — 클래식 모노그램·로맨틱 이니셜) */
+    var fitTries = 0;
+    while (v.asc + v.desc > usableH && fitTries < 4 && size > 14) {
+      size = size * (usableH / (v.asc + v.desc)) * 0.97;
+      L = layout(size);
+      v = vMetrics(size);
+      fitTries++;
+    }
+
+    /* 세로 위치: 실제 잉크 범위(위·아래)로 가운데 정렬 — 위아래 경계를 모두 지킨다 */
+    var asc = v.asc;
+    var desc = v.desc;
     var cy = H * 0.47;
     var baseline = cy + (asc - desc) / 2;
-    if (baseline - asc < H * 0.05) baseline = H * 0.05 + asc;
-    if (baseline + desc > H * 0.95) baseline = H * 0.95 - desc;
+    if (baseline - asc < padTop) baseline = padTop + asc;
+    if (baseline + desc > H - padBottom) baseline = H - padBottom - desc;
 
     var startX = (W - L.total) / 2;
 
