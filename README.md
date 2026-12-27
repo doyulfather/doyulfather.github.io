@@ -9,7 +9,7 @@
 
 | 구분 | 링크 | 설명 |
 | --- | --- | --- |
-| 🎁 무료 카드 만들기 | https://doyulfather.github.io/card/ | 10초 새해·생일·응원 카드 & 문구 생성기 (1080×1080 PNG · 테마 6종 · 문구 144개 · 무료) |
+| 🎁 무료 카드 만들기 | https://doyulfather.github.io/card/ | 10초 새해·생일·응원 카드 & 문구 생성기 (1080×1080 PNG · 배경 12종 + 내 사진 · 문구 144개 · 무료) |
 | ✍️ 무료 서명 맛보기·연습기 | https://doyulfather.github.io/sign/ | 이름 넣고 8가지 서명 시안(한글·영문·이니셜) · 잉크 색·기울기·굵기·밑줄 꾸미기 · 따라쓰기 연습 패드 · PNG 저장 (무료) |
 | 🎬 YouTube | https://www.youtube.com/@DoyulFather | 감동 스토리 · 조선팝/찬양 · 성경 퀴즈 |
 | 🎮 무료 웹게임 | https://doyulfather.github.io/bible-speed-ox/ | 1초 컷! 스피드 성경 OX 웹게임 (100문항 · 한/영 지원) |
@@ -39,9 +39,11 @@
 - `sign/` — 무료 「서명(사인) 맛보기·연습기」 (`index.html`, `style.css`, `app.js`, `og.png`). 정적 HTML/CSS/JS + Canvas 서명 렌더링(Google Fonts 무료 상업용 글꼴 24종 — 한글 8 · 영문 필기체 8 · 이니셜 8), 따라쓰기 연습 패드, 무료 PNG 저장(1200×420 · 워터마크 포함). 서버·유료 API·AI 호출 없음, 이름은 브라우저 밖으로 전송되지 않음
   - 크몽 「맞춤 서명」 상품 승인 후: `sign/app.js` 맨 위 `KMONG_SIGN_URL` 한 줄만 판매 URL로 바꾸면 CTA 버튼이 바로 교체됨
 - `sitemap.xml` · `robots.txt` — 검색엔진 색인용
-- `logo.png` — 프로필 로고 (384×384, 원형 표시)
-- `hero.jpg` — 상단 커버 이미지 (960×204)
-- `og-image.jpg` — Open Graph / X 공유 카드 이미지 (1200×630)
+- `logo.png` — 프로필 로고 (384×384, 원형 표시 · 2026-12-27 밝은 크림골드 비둘기 마크)
+- `hero.jpg` — 상단 커버 이미지 (1600×686 · 2026-12-27 밝은 음률 배너)
+- `og-image.jpg` — Open Graph / X 공유 카드 이미지 (1200×630 · 2026-12-27 밝은 크림골드)
+
+> 이미지 캐시 갱신: `index.html`의 `hero.jpg`·`logo.png`·`og-image.jpg`, 하위 페이지의 `../logo.png`, `fc-crm`·`card`의 OG 이미지에는 `?v=20261227` 버전 쿼리가 붙어 있습니다. 이미지를 바꿀 때는 이 버전 값(날짜)을 함께 올려야 카톡·휴대폰 캐시에 옛 이미지가 남지 않습니다.
 
 ## 크몽 상품 링크 활성화 방법 (승인 후)
 
