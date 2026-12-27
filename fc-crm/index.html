@@ -1765,9 +1765,9 @@ function custCardHTML(c, d){
 function extraItemHTML(c, x){
   var cls = x.dday === 0 ? ' is-today' : (x.dday <= 3 ? ' is-soon' : '');
   return '<button type="button" class="extra-item' + cls + '" data-action="edit" data-id="' + c.id + '" title="눌러서 고객 상세 보기">' +
-    '<span class="ex-txt">' + esc(c.name + '님의 ' + x.text) + '</span>' +
+    '<span class="ex-txt">' + esc(c.name + '님의 ' + x.text) + ' </span>' +
     '<span class="ex-dday">' + esc(ddayText(x.dday)) + '</span>' +
-    (x.who ? '<span class="ex-who">' + esc(x.who) + '</span>' : '') + '</button>';
+    (x.who ? ' <span class="ex-who">' + esc(x.who) + '</span>' : '') + '</button>';
 }
 
 function renderToday(){
