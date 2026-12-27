@@ -14,6 +14,11 @@
 <link rel="canonical" href="https://doyulfather.github.io/">
 <link rel="icon" type="image/png" href="logo.png?v=20261227">
 <link rel="apple-touch-icon" href="logo.png?v=20261227">
+<link rel="manifest" href="manifest.webmanifest?v=20261227f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="도율파더">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -359,7 +364,7 @@ main{ margin-top:22px; }
 
 /* ── 토스트 ────────────────────────────── */
 .toast{
-  position:fixed; left:50%; bottom:calc(24px + var(--safe-b)); z-index:50;
+  position:fixed; left:50%; bottom:calc(24px + var(--safe-b)); z-index:70;
   transform:translate(-50%, 16px);
   width:max-content; max-width:calc(100vw - 40px);
   padding:12px 20px; border-radius:20px;
@@ -374,9 +379,10 @@ main{ margin-top:22px; }
 
 /* ── 모션 ──────────────────────────────── */
 @media (prefers-reduced-motion: no-preference){
-  .hero, .label, .link-card, .kmong, .foot{
+  .hero, .install-wrap, .label, .link-card, .kmong, .foot{
     animation:rise .55s cubic-bezier(.2,.75,.2,1) backwards;
   }
+  .install-wrap{ animation-delay:.06s; }
   .label{ animation-delay:.08s; }
   .link-card:nth-of-type(1){ animation-delay:.14s; }
   .link-card:nth-of-type(2){ animation-delay:.20s; }
@@ -412,6 +418,85 @@ main{ margin-top:22px; }
   .title{ font-size:15.5px; }
   .k-title{ font-size:13px; }
 }
+
+/* ── 바탕화면 바로가기(PWA) 버튼 ─────────── */
+.install-wrap{ margin:16px 0 0; display:flex; justify-content:center; }
+.install-wrap[hidden]{ display:none !important; }
+.install-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; min-height:50px; padding:10px 18px;
+  border-radius:16px; border:1px solid rgba(180,132,54,.65);
+  background:linear-gradient(180deg,#F8E1A4 0%,#E5BE73 100%);
+  color:#3A2408; font-family:inherit; font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1.3;
+  box-shadow:0 2px 0 #B08A44, 0 10px 20px -12px rgba(122,86,32,.65), inset 0 1px 0 rgba(255,255,255,.7);
+  cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform .12s ease, box-shadow .16s ease, filter .16s ease;
+}
+.install-btn:hover{ filter:brightness(1.03); }
+.install-btn:active{
+  transform:translateY(1px) scale(.99);
+  box-shadow:0 1px 0 #B08A44, 0 6px 14px -12px rgba(122,86,32,.65), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.install-btn:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; }
+
+/* 이미 홈 화면 앱(standalone)으로 열렸을 때는 버튼 숨김 */
+@media (display-mode: standalone){
+  .install-wrap{ display:none !important; }
+}
+
+/* ── 바로가기 안내 모달 ─────────────────── */
+.pwa-modal{
+  position:fixed; inset:0; z-index:60;
+  display:flex; align-items:center; justify-content:center;
+  padding:14px;
+  background:rgba(58,36,8,.5);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  color-scheme:light only; forced-color-adjust:none;
+}
+.pwa-modal[hidden]{ display:none !important; }
+.pwa-modal [hidden]{ display:none !important; }
+.pwa-card{
+  width:100%; max-width:400px;
+  max-height:90vh; max-height:90dvh;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:16px 16px 14px;
+  border-radius:22px;
+  background:linear-gradient(180deg,#FFFDF7 0%,#FFF8E9 100%);
+  border:1px solid rgba(201,154,73,.6);
+  box-shadow:0 24px 60px -20px rgba(40,24,4,.6), inset 0 1px 0 #FFFFFF;
+  color:var(--text);
+}
+.pwa-card:focus{ outline:none; }
+.pwa-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.pwa-head-ico{
+  flex:0 0 auto; width:38px; height:38px; display:grid; place-items:center;
+  border-radius:12px; font-size:19px; line-height:1;
+  background:linear-gradient(145deg,#F7DFA1,#E0B664);
+  border:1px solid rgba(255,255,255,.6);
+}
+.pwa-title{ margin:0; font-size:16px; font-weight:800; line-height:1.3; color:#3F2A14; letter-spacing:-.01em; }
+.pwa-msg{ margin:4px 2px 0; font-size:14.5px; font-weight:700; line-height:1.5; color:#3F2A14; }
+.pwa-step{ margin:8px 2px 0; font-size:13px; line-height:1.55; color:var(--text-2); }
+.pwa-actions{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.pwa-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; min-height:46px; padding:10px 14px;
+  border-radius:14px; border:1px solid rgba(201,154,73,.55);
+  background:#FFFFFF; color:#5A3A12;
+  font-family:inherit; font-size:14.5px; font-weight:800; line-height:1.3;
+  text-decoration:none; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform .1s ease, background .15s ease;
+}
+.pwa-btn:active{ transform:scale(.99); }
+.pwa-btn.primary{
+  border-color:#E0AC2C;
+  background:linear-gradient(180deg,#FEE500 0%,#F5D000 100%);
+  color:#3A2A00;
+  box-shadow:0 2px 0 #C79E00, 0 8px 16px -12px rgba(120,90,0,.55);
+}
+.pwa-btn.ghost{ background:#FFF8EA; }
+.pwa-btn:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -436,6 +521,12 @@ main{ margin-top:22px; }
     <h1><span class="h-ko">도율파더</span><span class="h-en">DoyulFather</span></h1>
     <p class="tagline" data-ko="감동 스토리 · 음악 · 퀴즈" data-en="Stories · Music · Quiz">감동 스토리 · 음악 · 퀴즈</p>
   </header>
+
+  <div class="install-wrap" id="pwaInstallWrap">
+    <button type="button" class="install-btn" id="pwaInstallBtn" aria-haspopup="dialog" aria-controls="pwaModal">
+      <span data-ko="📲 바탕화면에 바로가기 추가" data-en="📲 Add to Home Screen">📲 바탕화면에 바로가기 추가</span>
+    </button>
+  </div>
 
   <main>
     <p class="label"><span data-ko="무료 웹 도구" data-en="Free Web Tools">무료 웹 도구</span></p>
@@ -731,6 +822,53 @@ main{ margin-top:22px; }
 
 </div>
 
+<div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" hidden>
+  <div class="pwa-card" role="document" tabindex="-1">
+    <div class="pwa-head">
+      <span class="pwa-head-ico" aria-hidden="true">📲</span>
+      <h2 class="pwa-title" id="pwaTitle" data-ko="바탕화면에 바로가기 추가" data-en="Add to Home Screen">바탕화면에 바로가기 추가</h2>
+    </div>
+
+    <div class="pwa-panel" data-panel="inapp" hidden>
+      <p class="pwa-msg" data-ko="카톡/앱 안에서는 바로가기가 막혀 있어요." data-en="Home-screen shortcuts are blocked inside KakaoTalk and other apps.">카톡/앱 안에서는 바로가기가 막혀 있어요.</p>
+      <p class="pwa-step" id="pwaInappStep" data-ko="「⋮ → 다른 브라우저로 열기」를 누르거나 아래 버튼으로 크롬·인터넷에서 열어 주세요." data-en="Tap “⋮ → Open in other browser”, or use the button below to open it in Chrome or Internet.">「⋮ → 다른 브라우저로 열기」를 누르거나 아래 버튼으로 크롬·인터넷에서 열어 주세요.</p>
+      <p class="pwa-step" id="pwaIosInappStep" hidden data-ko="오른쪽 위 ⋯ → 「Safari에서 열기」를 누른 뒤, 사파리에서 버튼을 다시 눌러 주세요." data-en="Tap ⋯ at the top right → “Open in Safari”, then tap the button again.">오른쪽 위 ⋯ → 「Safari에서 열기」를 누른 뒤, 사파리에서 버튼을 다시 눌러 주세요.</p>
+      <div class="pwa-actions">
+        <a class="pwa-btn primary" id="pwaIntentLink" href="intent://doyulfather.github.io/?v=20261227f#Intent;scheme=https;S.browser_fallback_url=https%3A%2F%2Fdoyulfather.github.io%2F%3Fv%3D20261227f%26source%3Dpwa;end">
+          <span data-ko="🌐 크롬·인터넷으로 열기" data-en="🌐 Open in Chrome / Internet">🌐 크롬·인터넷으로 열기</span>
+        </a>
+        <button type="button" class="pwa-btn ghost" data-pwa-copy>
+          <span data-ko="🔗 주소 복사" data-en="🔗 Copy link">🔗 주소 복사</span>
+        </button>
+        <button type="button" class="pwa-btn ghost" data-pwa-close>
+          <span data-ko="닫기" data-en="Close">닫기</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pwa-panel" data-panel="ios" hidden>
+      <p class="pwa-msg" data-ko="아래 공유 버튼(□↑) → 「홈 화면에 추가」를 눌러 주세요!" data-en="Tap the Share button (□↑) at the bottom → “Add to Home Screen”!">아래 공유 버튼(□↑) → 「홈 화면에 추가」를 눌러 주세요!</p>
+      <div class="pwa-actions">
+        <button type="button" class="pwa-btn ghost" data-pwa-close>
+          <span data-ko="닫기" data-en="Close">닫기</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pwa-panel" data-panel="generic" hidden>
+      <p class="pwa-msg" data-ko="오른쪽 위 점 세 개(⋮) → 「홈 화면에 추가」를 눌러 주세요!" data-en="Tap the three dots (⋮) at the top right → “Add to Home screen”!">오른쪽 위 점 세 개(⋮) → 「홈 화면에 추가」를 눌러 주세요!</p>
+      <div class="pwa-actions">
+        <button type="button" class="pwa-btn ghost" data-pwa-copy>
+          <span data-ko="🔗 주소 복사" data-en="🔗 Copy link">🔗 주소 복사</span>
+        </button>
+        <button type="button" class="pwa-btn ghost" data-pwa-close>
+          <span data-ko="닫기" data-en="Close">닫기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
@@ -875,6 +1013,168 @@ main{ margin-top:22px; }
   }
 
   applyLang(detectLang(), false);
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   바탕화면 바로가기(PWA) — 설치 버튼 + 안내 모달 + 서비스워커 등록
+   · standalone(홈 화면 앱)으로 열렸으면 버튼 숨김
+   · beforeinstallprompt 가 잡히면 원탭 설치 팝업
+   · 카톡·인스타 등 인앱 / iOS Safari / 일반 브라우저는 쉬운 안내 모달
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var wrap = document.getElementById('pwaInstallWrap');
+  var btn = document.getElementById('pwaInstallBtn');
+  var modal = document.getElementById('pwaModal');
+  var toastEl = document.getElementById('toast');
+  var intentLink = document.getElementById('pwaIntentLink');
+  var inappStep = document.getElementById('pwaInappStep');
+  var panels = modal ? Array.prototype.slice.call(modal.querySelectorAll('.pwa-panel')) : [];
+  var toastTimer = null;
+  var deferredPrompt = null;
+  var lastFocus = null;
+
+  var UA = navigator.userAgent || '';
+  var isInApp = /KAKAOTALK|FBAN|FBAV|Instagram|NAVER\(inapp|Line\//i.test(UA);
+  var isIOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var COPY_URL = 'https://doyulfather.github.io/';
+
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) {
+      return window.navigator.standalone === true;
+    }
+  }
+  function curLang() { return root.getAttribute('lang') === 'en' ? 'en' : 'ko'; }
+  function hideButton() { if (wrap) wrap.hidden = true; }
+
+  function pwaToast(ko, en) {
+    if (!toastEl) return;
+    toastEl.textContent = curLang() === 'en' ? en : ko;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function openModal(kind) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== kind; });
+    if (kind === 'inapp') {
+      var iosInapp = isIOS;
+      if (intentLink) intentLink.hidden = iosInapp;
+      if (inappStep) {
+        inappStep.hidden = iosInapp;
+        var iosStep = document.getElementById('pwaIosInappStep');
+        if (iosStep) iosStep.hidden = !iosInapp;
+      }
+    }
+    modal.hidden = false;
+    var card = modal.querySelector('.pwa-card');
+    if (card) {
+      card.scrollTop = 0;
+      try { card.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function copyLink() {
+    var done = function () { pwaToast('주소를 복사했어요 ✨', 'Link copied ✨'); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = COPY_URL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done();
+      } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(COPY_URL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  if (isStandalone()) hideButton();
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    hideButton();
+    closeModal();
+    pwaToast('바탕화면에 바로가기를 추가했어요 ✨', 'Added to your home screen ✨');
+  });
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      if (isStandalone()) { hideButton(); return; }
+      if (isInApp) { openModal('inapp'); return; }
+      if (deferredPrompt) {
+        var p = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          p.prompt();
+          if (p.userChoice && p.userChoice.then) {
+            p.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') hideButton();
+            }, function () {});
+          }
+        } catch (e) {
+          openModal(isIOS ? 'ios' : 'generic');
+        }
+        return;
+      }
+      openModal(isIOS ? 'ios' : 'generic');
+    });
+  }
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) { closeModal(); return; }
+      var t = e.target && e.target.closest ? e.target.closest('[data-pwa-close],[data-pwa-copy]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-pwa-close')) closeModal();
+      else copyLink();
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && !modal.hidden) closeModal();
+    });
+  }
+
+  try {
+    var mq = window.matchMedia('(display-mode: standalone)');
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', function (ev) { if (ev.matches) hideButton(); });
+    }
+  } catch (e) {}
+
+  /* 서비스워커 등록 — network-first 라서 수정한 화면이 즉시 보인다 */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js?v=20261227f', { scope: '/' }).catch(function () {});
+    });
+  }
 })();
 </script>
 </body>

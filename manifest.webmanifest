@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "도율파더 DoyulFather",
+  "short_name": "도율파더",
+  "description": "도율파더 DoyulFather 공식 링크 허브 — 무료 웹 도구, YouTube, 스토어, 크몽 서비스",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#FFFDF7",
+  "icons": [
+    {
+      "src": "icon-192.png?v=20261227f",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png?v=20261227f",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
