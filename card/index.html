@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261227c">
 
 <script type="application/ld+json">
 {
@@ -57,7 +57,7 @@
   "inLanguage": "ko",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "description": "받는 사람 이름을 넣고 상황과 디자인을 고르면 정성 문구와 고화질 카드(PNG)가 10초 만에 완성되는 무료 카드·문구 생성기입니다. 배경 12종과 내 사진 올리기, 1:1·9:16·16:9 사이즈, 움직이는 3초 GIF 저장을 지원합니다. 사진은 서버로 전송되지 않고 브라우저 안에서만 합성됩니다.",
+  "description": "받는 사람 이름을 넣고 상황과 디자인을 고르면 정성 문구와 고화질 카드(JPG)가 10초 만에 완성되는 무료 카드·문구 생성기입니다. 배경 12종과 내 사진 올리기, 1:1·9:16·16:9 사이즈, 움직이는 3초 GIF 저장을 지원합니다. 사진은 서버로 전송되지 않고 브라우저 안에서만 합성됩니다.",
   "publisher": { "@type": "Organization", "name": "도율파더 DoyulFather", "url": "https://doyulfather.github.io/" }
 }
 </script>
@@ -74,7 +74,7 @@
     {
       "@type": "Question",
       "name": "만든 카드는 어떻게 저장하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "‘고화질 이미지 저장 (PNG)’ 버튼을 누르면 지금 고른 사이즈(1:1 1080×1080 / 9:16 1080×1920 / 16:9 1920×1080) 그대로 저장됩니다. PC에서는 다운로드 폴더에 저장되고, 아이폰·안드로이드에서는 ‘사진에 저장’을 선택하거나 안내 창에 뜬 이미지를 길게 눌러 저장하면 됩니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "‘고화질 이미지 저장 (JPG)’ 버튼을 누르면 지금 고른 사이즈(1:1 1080×1080 / 9:16 1080×1920 / 16:9 1920×1080) 그대로 저장됩니다. PC에서는 다운로드 폴더에 저장되고, 아이폰·안드로이드에서는 ‘사진에 저장’을 선택하거나 안내 창에 뜬 이미지를 길게 눌러 저장하면 됩니다." }
     },
     {
       "@type": "Question",
@@ -89,7 +89,7 @@
     {
       "@type": "Question",
       "name": "인스타그램·문자·프로필 사진에도 쓸 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "물론입니다. 저장한 PNG는 카카오톡, 문자, 인스타그램 피드·스토리, 밴드, 상태 메시지 등 이미지를 올릴 수 있는 곳이면 어디든 쓸 수 있습니다. ‘문구만 복사하기’로 글만 복사해 문자로 보내도 좋습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "물론입니다. 저장한 JPG는 카카오톡, 문자, 인스타그램 피드·스토리, 밴드, 상태 메시지 등 이미지를 올릴 수 있는 곳이면 어디든 쓸 수 있습니다. ‘문구만 복사하기’로 글만 복사해 문자로 보내도 좋습니다." }
     },
     {
       "@type": "Question",
@@ -176,7 +176,7 @@
       <div class="canvas-frame">
         <canvas id="cardCanvas" width="1080" height="1080" role="img" aria-label="완성된 카드 미리보기"></canvas>
       </div>
-      <p class="preview-cap" id="previewCap">위 미리보기 그대로 <b>1080×1080 PNG</b>로 저장돼요 · 카카오톡에서 잘리지 않아요</p>
+      <p class="preview-cap" id="previewCap">위 미리보기 그대로 <b>1080×1080 JPG</b>로 저장돼요 · 카카오톡에서 잘리지 않아요</p>
     </section>
 
     <!-- STEP 3 : 디자인 -->
@@ -298,7 +298,7 @@
     <!-- 저장 · 공유 -->
     <section class="block block-actions" aria-label="카드 저장과 공유">
       <div class="actions">
-        <button class="btn btn-primary" id="saveBtn" type="button">📥 고화질 이미지 저장 (PNG)</button>
+        <button class="btn btn-primary" id="saveBtn" type="button">📥 고화질 이미지 저장 (JPG)</button>
         <button class="btn btn-gif" id="gifBtn" type="button">✨ 움직이는 카드 저장 (GIF · 3초)</button>
         <div class="gif-progress" id="gifProgress" hidden>
           <div class="gif-progress-bar"><span id="gifProgressFill"></span></div>
@@ -395,7 +395,7 @@
       </details>
       <details>
         <summary>2. 만든 카드는 어떻게 저장하나요?</summary>
-        <p class="faq-a">‘📥 고화질 이미지 저장 (PNG)’ 버튼을 누르면 지금 고른 사이즈(1:1 1080×1080 / 9:16 1080×1920 / 16:9 1920×1080) 그대로 저장됩니다. PC에서는 다운로드 폴더에 저장되고, 아이폰·안드로이드에서는 ‘사진에 저장’을 선택하거나 안내 창에 뜬 이미지를 길게 눌러 저장하면 됩니다.</p>
+        <p class="faq-a">‘📥 고화질 이미지 저장 (JPG)’ 버튼을 누르면 지금 고른 사이즈(1:1 1080×1080 / 9:16 1080×1920 / 16:9 1920×1080) 그대로 저장됩니다. PC에서는 다운로드 폴더에 저장되고, 아이폰·안드로이드에서는 ‘사진에 저장’을 선택하거나 안내 창에 뜬 이미지를 길게 눌러 저장하면 됩니다.</p>
       </details>
       <details>
         <summary>3. 카카오톡에 보내면 글자가 잘리지 않나요?</summary>
@@ -407,7 +407,7 @@
       </details>
       <details>
         <summary>5. 인스타그램·문자·프로필 사진에도 쓸 수 있나요?</summary>
-        <p class="faq-a">물론입니다. 저장한 PNG는 카카오톡, 문자, 인스타그램 피드·스토리, 밴드, 상태 메시지 등 이미지를 올릴 수 있는 곳이면 어디든 쓸 수 있습니다. ‘📋 문구만 복사하기’로 글만 복사해 문자로 보내도 좋습니다.</p>
+        <p class="faq-a">물론입니다. 저장한 JPG는 카카오톡, 문자, 인스타그램 피드·스토리, 밴드, 상태 메시지 등 이미지를 올릴 수 있는 곳이면 어디든 쓸 수 있습니다. ‘📋 문구만 복사하기’로 글만 복사해 문자로 보내도 좋습니다.</p>
       </details>
       <details>
         <summary>6. 내 사진을 올리면 어디로 전송되나요?</summary>
@@ -437,8 +437,9 @@
 <div class="modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
   <div class="modal-card">
     <h2 id="saveModalTitle">📱 휴대폰에 사진으로 저장하기</h2>
-    <p id="saveModalDesc">아래 이미지를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. PC에서는 ‘📥 고화질 이미지 저장 (PNG)’을 누르면 다운로드 폴더에 저장돼요.</p>
+    <p id="saveModalDesc">아래 <strong>고화질 JPG 이미지</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. 카톡·삼성 인터넷에서도 바로 저장돼요. PC에서는 ‘📥 고화질 이미지 저장 (JPG)’을 누르면 다운로드 폴더에 저장돼요.</p>
     <img id="modalImg" alt="완성된 카드 이미지 — 길게 눌러 저장하세요">
+    <button class="modal-share" id="modalShareBtn" type="button">📤 카톡으로 바로 보내기 · 파일 공유</button>
     <button class="modal-close" id="modalClose" type="button">닫기</button>
   </div>
 </div>
@@ -471,6 +472,6 @@
 <script src="data.js" defer></script>
 <script src="themes.js" defer></script>
 <script src="effects.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=20261227c" defer></script>
 </body>
 </html>

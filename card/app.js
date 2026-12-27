@@ -2,7 +2,7 @@
    도율파더 10초 카드 v2 — app.js
    · 100% 브라우저 로컬 처리 (사진 업로드 0% · 서버·AI 호출 없음)
    · 배경 12종 + 내 사진 · 사이즈 3종(1:1 / 9:16 / 16:9) · 움직이는 효과 4종
-   · PNG 저장 · 움직이는 3초 루프 GIF 저장 · 봉투에서 꺼내 보기
+   · 고화질 JPG 저장 · 움직이는 3초 루프 GIF 저장 · 봉투에서 꺼내 보기
    · 문구 6상황 × 4관계 × 6종 = 144개
    ========================================================================== */
 (function () {
@@ -19,6 +19,7 @@
   var SERIF = '"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR","Apple SD Gothic Neo",serif';
 
   var CARD_URL = 'https://doyulfather.github.io/card/';
+  var JPEG_Q = 0.92;   /* 정지 이미지(JPG) 저장 화질 */
   var KMONG_SONG = 'https://kmong.com/gig/967505';
   var KMONG_SHORTS = 'https://kmong.com/gig/977071';
   var OX_GAME = 'https://doyulfather.github.io/bible-speed-ox/';
@@ -85,6 +86,7 @@
   var modalTitle = $('saveModalTitle');
   var modalDesc = $('saveModalDesc');
   var modalImg = $('modalImg');
+  var modalShareBtn = $('modalShareBtn');
   var modalClose = $('modalClose');
 
   var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font]'));
@@ -419,9 +421,9 @@
 
     /* 미리보기 안내 */
     if (previewCap) {
-      if (cfg.id === 'square') previewCap.innerHTML = '위 미리보기 그대로 <b>1080×1080 PNG</b>로 저장돼요 · 카카오톡에서 잘리지 않아요';
-      else if (cfg.id === 'story') previewCap.innerHTML = '위 미리보기 그대로 <b>1080×1920 (9:16) PNG</b>로 저장돼요 · 프사·스토리·배경화면에 딱!';
-      else previewCap.innerHTML = '위 미리보기 그대로 <b>1920×1080 (16:9) PNG</b>로 저장돼요 · 가로 인사장·배너에 딱!';
+      if (cfg.id === 'square') previewCap.innerHTML = '위 미리보기 그대로 <b>1080×1080 JPG</b>로 저장돼요 · 카카오톡에서 잘리지 않아요';
+      else if (cfg.id === 'story') previewCap.innerHTML = '위 미리보기 그대로 <b>1080×1920 (9:16) JPG</b>로 저장돼요 · 프사·스토리·배경화면에 딱!';
+      else previewCap.innerHTML = '위 미리보기 그대로 <b>1920×1080 (16:9) JPG</b>로 저장돼요 · 가로 인사장·배너에 딱!';
     }
     if (actionNote) {
       var eff = D.byId(D.EFFECTS, state.effect);
@@ -651,7 +653,8 @@
 
   var modalUrl = null;
   function openModal(url, kind) {
-    if (modalUrl && modalUrl !== url) { try { URL.revokeObjectURL(modalUrl); } catch (e) {} }
+    /* blob: URL(GIF)만 해제 대상 — JPG는 data: URL이라 해제하지 않음 */
+    if (modalUrl && modalUrl.indexOf('blob:') === 0 && modalUrl !== url) { try { URL.revokeObjectURL(modalUrl); } catch (e) {} }
     if (url) modalUrl = url;
     if (modalUrl) modalImg.src = modalUrl;
     if (kind === 'gif') {
@@ -659,8 +662,9 @@
       modalDesc.innerHTML = '아래 <strong>움직이는 카드(GIF)</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’을 누르면 카톡·인스타·밴드에서 바로 움직여요.';
     } else {
       modalTitle.textContent = '📱 휴대폰에 사진으로 저장하기';
-      modalDesc.innerHTML = '아래 이미지를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. PC에서는 ‘📥 고화질 이미지 저장 (PNG)’을 누르면 다운로드 폴더에 저장돼요.';
+      modalDesc.innerHTML = '아래 <strong>고화질 JPG 이미지</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. 카톡·삼성 인터넷에서도 바로 저장돼요. PC에서는 ‘📥 고화질 이미지 저장 (JPG)’을 누르면 다운로드 폴더에 저장돼요.';
     }
+    if (modalShareBtn) modalShareBtn.hidden = (kind === 'gif');
     modalEl.hidden = false;
     modalClose.focus();
   }
@@ -686,10 +690,10 @@
 
   /* ── 11. 저장 / 복사 / 공유 ────────────────────────── */
 
-  function baseBlob(type) {
+  function baseBlob(type, quality) {
     return new Promise(function (resolve) {
       try {
-        if (baseCanvas.toBlob) baseCanvas.toBlob(function (b) { resolve(b); }, type || 'image/png', 0.95);
+        if (baseCanvas.toBlob) baseCanvas.toBlob(function (b) { resolve(b); }, type || 'image/jpeg', quality || JPEG_Q);
         else resolve(null);
       } catch (e) { resolve(null); }
     });
@@ -700,9 +704,9 @@
     return cfg.id === 'square' ? '' : (cfg.id === 'story' ? '-9x16' : '-16x9');
   }
 
-  function pngName() {
+  function jpgName() {
     var sit = findSituation(state.situation);
-    return 'doyulfather-card-' + sit.file + sizeSuffix() + '.png';
+    return 'doyulfather-card-' + sit.file + sizeSuffix() + '.jpg';
   }
 
   function gifName() {
@@ -722,22 +726,32 @@
 
   function doSave() {
     refreshCard().then(function () {
-      return baseBlob('image/png');
+      return baseBlob('image/jpeg', JPEG_Q);
     }).then(function (blob) {
       if (!blob) { showToast('저장에 실패했어요. 잠시 후 다시 눌러 주세요.', 3000); return; }
-      var url = downloadBlob(blob, pngName());
       var nm = state.recipient.trim();
       var cfg = sizeCfg();
-      showToast('카드 저장 완료! 🎉 ' + cfg.label + ' ' + cfg.w + '×' + cfg.h + (nm ? ' · "' + nm + '" 이름 넣은 ' : ' · ') + '맞춤 노래도 아래에서 볼 수 있어요.', 4200);
-      if (isTouchDevice()) openModal(url, 'png');
+      var name = jpgName();
+      var jpgData = baseCanvas.toDataURL('image/jpeg', JPEG_Q);
+      var touch = isTouchDevice();
+      window.__lastSaveInfo = { name: name, type: blob.type, bytes: blob.size, w: cfg.w, h: cfg.h, touch: touch };
+      if (!touch) {
+        downloadBlob(blob, name);
+        showToast('카드 저장 완료! 🎉 ' + cfg.label + ' ' + cfg.w + '×' + cfg.h + (nm ? ' · "' + nm + '" 이름 넣은 ' : ' · ') + '맞춤 노래도 아래에서 볼 수 있어요.', 4200);
+        return;
+      }
+      /* 모바일: 다운로드(안드로이드 크롬 등)를 먼저 시도하되, 막혀도 오류 없이 JPG 저장 모달(data: URL)을 띄운다 */
+      try { downloadBlob(blob, name); } catch (e) {}
+      openModal(jpgData, 'jpg');
+      showToast('고화질 JPG 카드 완성! 🎉 ' + cfg.label + ' ' + cfg.w + '×' + cfg.h + ' · 아래 안내창에서 길게 눌러 사진 저장을 눌러 주세요.', 4200);
     });
   }
 
   saveBtn.addEventListener('click', doSave);
 
   saveHelpBtn.addEventListener('click', function () {
-    refreshCard().then(function () { return baseBlob('image/png'); }).then(function (blob) {
-      openModal(blob ? URL.createObjectURL(blob) : baseCanvas.toDataURL('image/png'), 'png');
+    refreshCard().then(function () {
+      openModal(baseCanvas.toDataURL('image/jpeg', JPEG_Q), 'jpg');
     });
   });
 
@@ -873,13 +887,13 @@
     });
   });
 
-  shareBtn.addEventListener('click', function () {
+  function shareCardFile(onFail) {
     var shareText = fullText() + '\n\n🎁 10초 만에 카드 만들기 → ' + CARD_URL;
     var canFileShare = false, file = null;
-    refreshCard().then(function () { return baseBlob('image/png'); }).then(function (blob) {
+    refreshCard().then(function () { return baseBlob('image/jpeg', JPEG_Q); }).then(function (blob) {
       if (blob && typeof File === 'function' && navigator.canShare) {
         try {
-          file = new File([blob], pngName(), { type: 'image/png' });
+          file = new File([blob], jpgName(), { type: 'image/jpeg' });
           canFileShare = navigator.canShare({ files: [file] });
         } catch (e) { canFileShare = false; }
       }
@@ -895,12 +909,26 @@
       return 'fallback';
     }).then(function (result) {
       if (result === 'shared' || result === 'aborted') return;
+      if (onFail) onFail(shareText);
+    });
+  }
+
+  shareBtn.addEventListener('click', function () {
+    shareCardFile(function (shareText) {
       Promise.resolve(copyText(shareText)).then(function (ok) {
         if (ok) showToast('공유 문구와 링크를 복사했어요. 카톡·문자에 붙여넣기 하세요! 📤', 3000);
         else showToast('공유가 안 되면 📋 문구만 복사하기를 눌러 보내 주세요.', 3000);
       });
     });
   });
+
+  if (modalShareBtn) {
+    modalShareBtn.addEventListener('click', function () {
+      shareCardFile(function () {
+        showToast('이 브라우저에서는 파일 공유가 안 돼요. 창을 닫고 위 이미지를 1~2초 길게 눌러 사진 저장을 눌러 주세요.', 3600);
+      });
+    });
+  }
 
   /* ── 13. 💌 봉투에서 꺼내 보기 ─────────────────────── */
 

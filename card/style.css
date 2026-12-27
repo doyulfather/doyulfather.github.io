@@ -625,6 +625,12 @@ a{ color:inherit; }
   width:100%; min-height:54px; border:0; border-radius:14px; cursor:pointer;
   background:var(--navy); color:#ffe3a0; font-size:17px; font-weight:900;
 }
+.modal-share{
+  width:100%; min-height:52px; margin:0 0 8px; border:0; border-radius:14px; cursor:pointer;
+  background:#FEE500; color:#3B1E1E; font-size:16.5px; font-weight:900;
+  box-shadow:0 8px 18px -10px rgba(160,120,0,.7);
+}
+.modal-share[hidden]{ display:none; }
 
 /* ── 💌 봉투에서 꺼내 보기 ───────────────────────────── */
 .env-modal{
