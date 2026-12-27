@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>엄마, 아빠께 전하는 새해 인사 🎵</title>
+<meta name="description" content="사랑하는 부모님께 드리는 따뜻한 새해 인사 노래와 카드">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light only">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#FFFDF7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://doyulfather.github.io/gift/ny2027-8k4m/">
+<meta property="og:title" content="엄마, 아빠께 전하는 새해 인사 🎵">
+<meta property="og:description" content="사랑하는 부모님께 드리는 따뜻한 새해 인사 노래와 카드">
+<meta property="og:image" content="https://doyulfather.github.io/gift/ny2027-8k4m/lyric-card.jpg?v=20261227">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="엄마, 아빠께 전하는 새해 인사 가사 카드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme: light only;
+  supported-color-schemes: light only;
+  --cream-0:#FFFDF7;
+  --cream-1:#FDF6E4;
+  --cream-2:#F8ECCE;
+  --gold:#C99A49;
+  --gold-deep:#A6782B;
+  --gold-ink:#8A611F;
+  --brown:#5A3B14;
+  --brown-2:#7B5726;
+  --brown-3:#94703C;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Roboto","Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{
+  background:#FFFDF7;
+  color-scheme:light only;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  color:var(--brown);
+  font-family:var(--sans);
+  line-height:1.5;
+  forced-color-adjust:none;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  /* 밝은 크림골드 배경 (다크 모드에서도 고정) */
+  background-color:#FFFDF7;
+  background-image:
+    radial-gradient(120% 34% at 50% 0%, rgba(234,210,160,.62) 0%, rgba(234,210,160,0) 70%),
+    radial-gradient(70% 22% at 100% 100%, rgba(234,210,160,.5) 0%, rgba(234,210,160,0) 72%),
+    linear-gradient(180deg,#FFFDF7 0%,#FDF6E4 46%,#F8ECCE 100%);
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+}
+body.modal-open{overflow:hidden;}
+
+.wrap{
+  width:100%;
+  max-width:460px;
+  margin:0 auto;
+  padding:max(26px, env(safe-area-inset-top)) 18px max(34px, env(safe-area-inset-bottom));
+  text-align:center;
+}
+
+/* ── 상단 문구 ── */
+.eyebrow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:0;
+  font-family:var(--serif);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.32em;
+  text-indent:.32em;
+  color:var(--gold-deep);
+}
+.eyebrow::before,.eyebrow::after{
+  content:"";
+  flex:0 1 46px;
+  height:1px;
+}
+.eyebrow::before{background:linear-gradient(90deg,rgba(201,154,73,0),var(--gold));}
+.eyebrow::after{background:linear-gradient(90deg,var(--gold),rgba(201,154,73,0));}
+h1{
+  margin:12px 0 20px;
+  font-family:var(--serif);
+  font-weight:800;
+  font-size:clamp(23px, 6.5vw, 30px);
+  line-height:1.32;
+  letter-spacing:-.01em;
+  color:var(--brown);
+  word-break:keep-all;
+}
+h1 .ln{display:block;}
+
+/* ── 가사 카드 ── */
+.card-frame{
+  margin:0;
+  padding:7px;
+  border-radius:24px;
+  background:linear-gradient(150deg,#FFFEFB 0%,#FBF0D5 100%);
+  border:1px solid rgba(201,154,73,.55);
+  box-shadow:0 16px 34px rgba(150,102,30,.16), 0 2px 6px rgba(150,102,30,.08);
+}
+.card-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  border-radius:18px;
+  background:#FFFDF7;
+}
+
+/* ── 노래 듣기 ── */
+.player{margin-top:20px;}
+.play-btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  min-height:58px;
+  padding:14px 20px;
+  border:0;
+  border-radius:999px;
+  overflow:hidden;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:#3B2607;
+  background:linear-gradient(180deg,#EBC77E 0%,#D3A554 46%,#BE8C3A 100%);
+  box-shadow:0 10px 22px rgba(166,118,40,.34), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(120,80,20,.22);
+  touch-action:manipulation;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.play-btn::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-60%;
+  width:38%;
+  height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:skewX(-18deg);
+  animation:sheen 3.8s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sheen{0%,55%{left:-60%;}88%,100%{left:135%;}}
+.play-btn:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 14px rgba(166,118,40,.3);}
+.play-btn .ico{display:inline-block;width:1.1em;font-size:17px;line-height:1;}
+.play-btn.is-playing{
+  background:linear-gradient(180deg,#FFF9EA 0%,#F7E7C2 100%);
+  color:var(--brown);
+  box-shadow:0 8px 18px rgba(166,118,40,.22), inset 0 0 0 1.5px var(--gold);
+}
+.play-btn.is-playing::after{display:none;animation:none;}
+
+.audio-box{margin-top:12px;}
+.audio-box audio{
+  display:block;
+  width:100%;
+  accent-color:var(--gold);
+}
+.sub-meta{
+  margin:8px 0 0;
+  font-size:12.5px;
+  color:var(--brown-3);
+  letter-spacing:.01em;
+}
+
+/* ── 저장 버튼 ── */
+.saves{margin-top:20px;display:grid;gap:10px;}
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:52px;
+  padding:13px 16px;
+  border-radius:18px;
+  font-family:var(--sans);
+  font-size:16.5px;
+  font-weight:700;
+  letter-spacing:-.01em;
+  line-height:1.3;
+  text-decoration:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-appearance:none;
+  appearance:none;
+  transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.btn:focus-visible{outline:3px solid rgba(201,154,73,.7);outline-offset:2px;}
+.btn .emo{font-size:18px;line-height:1;}
+.btn-save{
+  color:var(--brown);
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFF7E4 100%);
+  border:1.5px solid rgba(201,154,73,.72);
+  box-shadow:0 6px 14px rgba(160,112,36,.12), inset 0 1px 0 #FFFFFF;
+}
+.btn-save.song-save{
+  background:linear-gradient(180deg,#FDF3DC 0%,#F7E4B8 100%);
+  border-color:rgba(190,140,58,.82);
+}
+.btn-save:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(160,112,36,.14);}
+.hint{
+  margin:4px 4px 0;
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--brown-3);
+  word-break:keep-all;
+  text-wrap:balance;
+}
+
+/* ── 서명 ── */
+.foot{
+  position:relative;
+  margin-top:26px;
+  padding-top:20px;
+}
+.foot::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:130px;
+  height:1px;
+  background:linear-gradient(90deg,rgba(201,154,73,0),var(--gold),rgba(201,154,73,0));
+}
+.foot-mark{
+  display:block;
+  margin:0 0 6px;
+  font-size:11px;
+  line-height:1;
+  color:var(--gold);
+}
+.foot p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:var(--brown-2);
+}
+
+/* ── 알림 토스트 ── */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:max(20px, env(safe-area-inset-bottom));
+  transform:translate(-50%, 16px);
+  max-width:calc(100vw - 32px);
+  padding:11px 18px;
+  border-radius:999px;
+  background:rgba(58,37,8,.95);
+  color:#FFF8E4;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.4;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease;
+  z-index:50;
+  box-shadow:0 10px 24px rgba(40,25,8,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%, 0);}
+
+/* ── 카톡 인앱 안내 모달 ── */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(46,30,8,.52);
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+.modal[hidden]{display:none;}
+.sheet{
+  width:100%;
+  max-width:360px;
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:#FFFDF7;
+  border:1.5px solid rgba(201,154,73,.65);
+  border-radius:24px;
+  padding:20px 18px 16px;
+  box-shadow:0 24px 60px rgba(30,18,4,.36);
+  text-align:center;
+  animation:sheetIn .22s ease-out;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(12px) scale(.98);}to{opacity:1;transform:none;}}
+.sheet h2{
+  margin:0 0 6px;
+  font-family:var(--serif);
+  font-size:19px;
+  font-weight:800;
+  line-height:1.35;
+  letter-spacing:-.01em;
+  color:var(--brown);
+  word-break:keep-all;
+}
+.sheet .lead{
+  margin:0 0 14px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--brown-2);
+  word-break:keep-all;
+  text-wrap:balance;
+}
+.guide-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 10px;
+  padding:10px;
+  border-radius:16px;
+  background:#FBF2DF;
+  border:1px solid rgba(201,154,73,.35);
+  text-align:left;
+}
+.guide-top img{
+  flex:0 0 84px;
+  width:84px;
+  height:84px;
+  border-radius:12px;
+  border:1px solid rgba(201,154,73,.45);
+  background:#FFFFFF;
+  display:block;
+}
+.guide-top p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--brown-2);
+  word-break:keep-all;
+}
+.guide-top b{display:block;margin-bottom:2px;font-size:14px;color:var(--brown);}
+.guide-line{
+  margin:0 0 12px;
+  font-size:13.5px;
+  line-height:1.55;
+  color:var(--brown-2);
+  word-break:keep-all;
+  text-wrap:balance;
+}
+.guide-line b{color:var(--brown);}
+.btn-ext{
+  border:0;
+  border-radius:999px;
+  min-height:52px;
+  font-size:16px;
+  font-weight:800;
+  color:#3B2607;
+  background:linear-gradient(180deg,#EBC77E 0%,#D3A554 46%,#BE8C3A 100%);
+  box-shadow:0 8px 18px rgba(166,118,40,.3), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-ext:active{transform:translateY(1px);}
+.guide-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.btn-soft{
+  min-height:46px;
+  border-radius:14px;
+  border:1.5px solid rgba(201,154,73,.55);
+  background:#FFFFFF;
+  color:var(--brown);
+  font-size:15px;
+  font-weight:700;
+}
+.btn-soft:active{transform:translateY(1px);}
+
+/* 다크 모드 강제 반전 방어 */
+@media (prefers-color-scheme: dark){
+  html{background:#FFFDF7;color-scheme:light only;}
+  body{
+    color:#5A3B14;
+    background-color:#FFFDF7;
+    background-image:
+      radial-gradient(120% 34% at 50% 0%, rgba(234,210,160,.62) 0%, rgba(234,210,160,0) 70%),
+      radial-gradient(70% 22% at 100% 100%, rgba(234,210,160,.5) 0%, rgba(234,210,160,0) 72%),
+      linear-gradient(180deg,#FFFDF7 0%,#FDF6E4 46%,#F8ECCE 100%);
+  }
+  .btn-save{background:linear-gradient(180deg,#FFFFFF 0%,#FFF7E4 100%);color:#5A3B14;}
+  .btn-save.song-save{background:linear-gradient(180deg,#FDF3DC 0%,#F7E4B8 100%);}
+  .btn-soft{background:#FFFFFF;color:#5A3B14;}
+  .sheet{background:#FFFDF7;}
+}
+@media (prefers-reduced-motion: reduce){
+  .play-btn::after{display:none;animation:none;}
+  .sheet{animation:none;}
+  *{transition-duration:.01ms !important;}
+}
+@media (min-width: 520px){
+  .wrap{padding-top:40px;padding-bottom:46px;}
+  h1{margin-bottom:24px;}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p class="eyebrow">2027 새해 선물</p>
+    <h1><span class="ln">엄마, 아빠께</span> <span class="ln">전하는 새해 인사</span></h1>
+  </header>
+
+  <figure class="card-frame">
+    <img src="lyric-card.jpg?v=20261227" width="1080" height="1080" alt="엄마, 아빠께 전하는 새해 인사 가사 카드">
+  </figure>
+
+  <section class="player" aria-label="노래 듣기">
+    <button type="button" class="play-btn" id="playBtn" aria-pressed="false">
+      <span class="ico" id="playIco" aria-hidden="true">▶</span><span id="playLabel">노래 바로 듣기</span>
+    </button>
+    <div class="audio-box">
+      <audio id="audio" controls preload="metadata" src="song.mp3?v=20261227">
+        브라우저가 오디오를 지원하지 않으면 아래 ‘노래 파일(MP3) 저장’ 버튼으로 파일을 받아 들을 수 있어요.
+      </audio>
+    </div>
+    <p class="sub-meta" id="listenMeta">약 55초 · 편안하게 들어 보세요</p>
+  </section>
+
+  <section class="saves" aria-label="노래와 가사 카드 저장">
+    <a class="btn btn-save song-save" href="song.mp3?v=20261227" download="엄마아빠_새해인사_노래.mp3" data-save="song">
+      <span class="emo" aria-hidden="true">🎵</span><span>노래 파일(MP3) 저장</span>
+    </a>
+    <a class="btn btn-save card-save" href="lyric-card.jpg?v=20261227" download="엄마아빠_새해인사_카드.jpg" data-save="card">
+      <span class="emo" aria-hidden="true">🖼️</span><span>가사 카드 사진 저장</span>
+    </a>
+    <p class="hint">버튼을 누르면 바로 저장돼요 · 카카오톡 안에서는 크롬·인터넷으로 여는 안내가 나와요</p>
+  </section>
+
+  <footer class="foot">
+    <span class="foot-mark" aria-hidden="true">✦</span>
+    <p>사랑하는 부모님께 · 배덕주 올림</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div class="sheet">
+    <h2 id="guideTitle">카카오톡에선 저장이 잠시 멈춰요</h2>
+    <p class="lead">크롬·인터넷으로 열면 버튼 한 번으로 저장돼요.</p>
+    <div class="guide-top">
+      <img src="lyric-card.jpg?v=20261227" alt="가사 카드 미리보기" width="84" height="84">
+      <p><b>① 가사 카드 저장</b>이미지를 1~2초 길게 눌러 저장</p>
+    </div>
+    <p class="guide-line"><b>② 노래·카드 저장</b> 아래 버튼으로 크롬·인터넷에서 열기</p>
+    <a class="btn btn-ext" id="extBtn" href="#">🌐 크롬·인터넷으로 열어서 저장</a>
+    <div class="guide-row">
+      <button type="button" class="btn btn-soft" id="copyBtn">📋 주소 복사</button>
+      <button type="button" class="btn btn-soft" id="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var PAGE_URL = 'https://doyulfather.github.io/gift/ny2027-8k4m/';
+  var audio = document.getElementById('audio');
+  var playBtn = document.getElementById('playBtn');
+  var playIco = document.getElementById('playIco');
+  var playLabel = document.getElementById('playLabel');
+  var meta = document.getElementById('listenMeta');
+  var toastEl = document.getElementById('toast');
+  var modal = document.getElementById('guideModal');
+  var extBtn = document.getElementById('extBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var closeBtn = document.getElementById('closeBtn');
+  var toastTimer = null;
+
+  function ua(){ return navigator.userAgent || ''; }
+  function isKakaoInApp(){ return /KAKAOTALK/i.test(ua()); }
+  function isInAppBrowser(){ return isKakaoInApp() || /FBAN|FBAV|Instagram|NAVER\(inapp|Line\//i.test(ua()); }
+  function isAndroid(){ return /Android/i.test(ua()); }
+
+  function showToast(msg, ms){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, ms || 2200);
+  }
+
+  /* 노래 바로 듣기 / 일시정지 토글 */
+  function syncPlayState(){
+    var playing = !audio.paused && !audio.ended;
+    playBtn.classList.toggle('is-playing', playing);
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (playing) {
+      playIco.textContent = '⏸';
+      playLabel.textContent = '일시정지';
+    } else if (audio.ended) {
+      playIco.textContent = '▶';
+      playLabel.textContent = '다시 듣기';
+    } else if (audio.currentTime > 0) {
+      playIco.textContent = '▶';
+      playLabel.textContent = '이어 듣기';
+    } else {
+      playIco.textContent = '▶';
+      playLabel.textContent = '노래 바로 듣기';
+    }
+  }
+  playBtn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) {
+      if (audio.ended) { try { audio.currentTime = 0; } catch (e) {} }
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ showToast('잠시 후 다시 눌러 주세요.', 2400); });
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', syncPlayState);
+  audio.addEventListener('pause', syncPlayState);
+  audio.addEventListener('ended', syncPlayState);
+  audio.addEventListener('seeked', syncPlayState);
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  audio.addEventListener('loadedmetadata', function(){
+    if (isFinite(audio.duration) && audio.duration > 0 && meta) {
+      meta.textContent = '총 ' + fmt(audio.duration) + ' · 편안하게 들어 보세요';
+    }
+  });
+  audio.addEventListener('error', function(){
+    if (meta) meta.textContent = '노래를 불러오지 못했어요. 잠시 후 다시 열어 주세요.';
+  });
+
+  /* 저장 버튼: 카톡·인앱에서는 다운로드를 막고 안내 모달을 연다 */
+  var saveLinks = document.querySelectorAll('a[data-save]');
+  Array.prototype.forEach.call(saveLinks, function(a){
+    a.addEventListener('click', function(e){
+      if (isInAppBrowser()) {
+        e.preventDefault();
+        openModal();
+        return;
+      }
+      showToast(a.getAttribute('data-save') === 'song' ? '노래 저장을 시작했어요 🎵' : '가사 카드 저장을 시작했어요 🖼️', 2200);
+    });
+  });
+
+  /* 카톡 인앱 → 크롬·인터넷으로 열어 저장 */
+  var intentUrl = 'intent://' + PAGE_URL.replace(/^https?:\/\//, '') +
+    '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(PAGE_URL) + ';end';
+  extBtn.setAttribute('href', intentUrl);
+
+  function openModal(){
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    try { closeBtn.focus({preventScroll:true}); } catch (e) {}
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  function copyUrl(msg){
+    var done = function(){ showToast(msg || '주소를 복사했어요!', 2800); };
+    var fail = function(){ showToast('주소창의 주소를 길게 눌러 복사해 주세요.', 3200); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = PAGE_URL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(done, fallback);
+        return;
+      }
+    } catch (e) {}
+    fallback();
+  }
+  copyBtn.addEventListener('click', function(){ copyUrl(); });
+  extBtn.addEventListener('click', function(e){
+    if (!isAndroid()) {
+      e.preventDefault();
+      copyUrl('주소를 복사했어요! 사파리 주소창에 붙여넣어 열어 주세요.');
+    }
+  });
+
+  window.__giftDebug = {
+    pageUrl: PAGE_URL,
+    intentUrl: intentUrl,
+    isKakao: isKakaoInApp(),
+    isInApp: isInAppBrowser(),
+    isAndroid: isAndroid()
+  };
+  syncPlayState();
+})();
+</script>
+</body>
+</html>
