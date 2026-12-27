@@ -42,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="style.css?v=20261227c">
+<link rel="stylesheet" href="style.css?v=20261227d">
 
 <script type="application/ld+json">
 {
@@ -435,10 +435,12 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
-  <div class="modal-card">
+  <div class="modal-card" id="saveModalCard">
     <h2 id="saveModalTitle">📱 휴대폰에 사진으로 저장하기</h2>
     <p id="saveModalDesc">아래 <strong>고화질 JPG 이미지</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. 카톡·삼성 인터넷에서도 바로 저장돼요. PC에서는 ‘📥 고화질 이미지 저장 (JPG)’을 누르면 다운로드 폴더에 저장돼요.</p>
     <img id="modalImg" alt="완성된 카드 이미지 — 길게 눌러 저장하세요">
+    <button class="modal-ext" id="modalOpenExt" type="button" hidden>🌐 크롬·인터넷으로 열어서 저장</button>
+    <p class="modal-ext-hint" id="modalExtHint" hidden><span id="modalExtHintText">버튼이 안 열리면 오른쪽 위 <b>⋮</b> → ‘다른 브라우저로 열기’</span> <button class="modal-copy" id="modalCopyUrl" type="button">🔗 주소 복사</button></p>
     <button class="modal-share" id="modalShareBtn" type="button">📤 카톡으로 바로 보내기 · 파일 공유</button>
     <button class="modal-close" id="modalClose" type="button">닫기</button>
   </div>
@@ -472,6 +474,6 @@
 <script src="data.js" defer></script>
 <script src="themes.js" defer></script>
 <script src="effects.js" defer></script>
-<script src="app.js?v=20261227c" defer></script>
+<script src="app.js?v=20261227d" defer></script>
 </body>
 </html>

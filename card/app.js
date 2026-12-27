@@ -19,6 +19,7 @@
   var SERIF = '"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR","Apple SD Gothic Neo",serif';
 
   var CARD_URL = 'https://doyulfather.github.io/card/';
+  var CARD_EXT_URL = CARD_URL + '?v=20261227d';   /* 카톡 인앱 → 크롬·인터넷 등 외부 브라우저로 열 때 */
   var JPEG_Q = 0.92;   /* 정지 이미지(JPG) 저장 화질 */
   var KMONG_SONG = 'https://kmong.com/gig/967505';
   var KMONG_SHORTS = 'https://kmong.com/gig/977071';
@@ -88,6 +89,11 @@
   var modalImg = $('modalImg');
   var modalShareBtn = $('modalShareBtn');
   var modalClose = $('modalClose');
+  var modalCard = $('saveModalCard');
+  var modalOpenExt = $('modalOpenExt');
+  var modalExtHint = $('modalExtHint');
+  var modalExtHintText = $('modalExtHintText');
+  var modalCopyUrl = $('modalCopyUrl');
 
   var fontBtns = Array.prototype.slice.call(document.querySelectorAll('[data-font]'));
   var sizeSeg = $('sizeSeg');
@@ -652,19 +658,39 @@
   }
 
   var modalUrl = null;
-  function openModal(url, kind) {
+  function openModal(url, kind, extMode) {
     /* blob: URL(GIF)만 해제 대상 — JPG는 data: URL이라 해제하지 않음 */
     if (modalUrl && modalUrl.indexOf('blob:') === 0 && modalUrl !== url) { try { URL.revokeObjectURL(modalUrl); } catch (e) {} }
     if (url) modalUrl = url;
     if (modalUrl) modalImg.src = modalUrl;
+    /* extMode 생략 시 UA로 자동 판정 — 카톡·인스타 등 인앱이면 외부 브라우저 버튼을 띄운다 */
+    var inApp = (extMode === undefined) ? isInAppBrowser() : !!extMode;
     if (kind === 'gif') {
       modalTitle.textContent = '✨ 움직이는 카드가 완성됐어요!';
-      modalDesc.innerHTML = '아래 <strong>움직이는 카드(GIF)</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’을 누르면 카톡·인스타·밴드에서 바로 움직여요.';
+      modalDesc.innerHTML = inApp
+        ? '카톡 안에서는 GIF 파일이 바로 저장되지 않아요. 아래 움직이는 카드를 <strong>길게 눌러</strong> 저장해 보시고, 안 되면 <strong>크롬·인터넷으로 열어서</strong> 저장해 주세요.'
+        : '아래 <strong>움직이는 카드(GIF)</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’을 누르면 카톡·인스타·밴드에서 바로 움직여요.';
+    } else if (inApp) {
+      modalTitle.textContent = '📱 카톡에서는 이렇게 저장해요';
+      modalDesc.innerHTML = '카톡 안에서는 파일이 바로 저장되지 않아요. 아래 이미지를 <strong>1~2초 길게 눌러</strong> ‘이미지 저장’을 누르거나, <strong>크롬·인터넷으로 열어서 저장</strong>해 주세요.';
     } else {
       modalTitle.textContent = '📱 휴대폰에 사진으로 저장하기';
       modalDesc.innerHTML = '아래 <strong>고화질 JPG 이미지</strong>를 <strong>1~2초 길게 눌러</strong> ‘사진 저장’(또는 ‘이미지 저장’)을 눌러 주세요. 카톡·삼성 인터넷에서도 바로 저장돼요. PC에서는 ‘📥 고화질 이미지 저장 (JPG)’을 누르면 다운로드 폴더에 저장돼요.';
     }
-    if (modalShareBtn) modalShareBtn.hidden = (kind === 'gif');
+    if (modalCard) {
+      modalCard.classList.toggle('is-ext', inApp);
+      modalCard.scrollTop = 0;
+    }
+    if (modalOpenExt) modalOpenExt.hidden = !inApp;
+    if (modalExtHint) modalExtHint.hidden = !inApp;
+    if (modalCopyUrl) modalCopyUrl.hidden = !inApp;
+    if (modalExtHintText) {
+      modalExtHintText.innerHTML = isIOS()
+        ? '버튼이 안 열리면 오른쪽 위 <b>⋮</b> → ‘Safari에서 열기’'
+        : '버튼이 안 열리면 오른쪽 위 <b>⋮</b> → ‘다른 브라우저로 열기’';
+    }
+    /* 카톡 인앱에서는 ‘외부 브라우저로 열어 저장’이 주 버튼 — 파일 공유 버튼은 숨겨 공간을 아낀다 */
+    if (modalShareBtn) modalShareBtn.hidden = (kind === 'gif') || inApp;
     modalEl.hidden = false;
     modalClose.focus();
   }
@@ -687,6 +713,18 @@
     } catch (e) {}
     return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
   }
+
+  /* 카카오톡 인앱 브라우저: a.download(blob: 다운로드)가 막히고 "지원하지 않는 파일 형식입니다." 토스트가 뜬다 */
+  function isKakaoInApp() {
+    return /KAKAOTALK/i.test(navigator.userAgent || '');
+  }
+  /* 일반 인앱 브라우저(페이스북·인스타그램·네이버 앱·라인)도 다운로드가 막히므로 같게 안전 처리 */
+  function isInAppBrowser() {
+    if (isKakaoInApp()) return true;
+    return /FBAN|FBAV|Instagram|NAVER\(inapp|Line\//i.test(navigator.userAgent || '');
+  }
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
+  function isIOS() { return /iPhone|iPad|iPod/i.test(navigator.userAgent || ''); }
 
   /* ── 11. 저장 / 복사 / 공유 ────────────────────────── */
 
@@ -716,12 +754,40 @@
 
   function downloadBlob(blob, name) {
     var url = URL.createObjectURL(blob);
+    /* 안전장치: 카톡·인스타 등 인앱 브라우저에서는 a.download를 절대 실행하지 않는다.
+       (a.download 클릭이 카톡 WebView에서 "지원하지 않는 파일 형식입니다." 오류를 띄움 → URL만 돌려줌) */
+    if (isInAppBrowser()) return url;
     var a = document.createElement('a');
     a.href = url; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
     a.remove();
     return url;
+  }
+
+  /* ── 카톡 인앱 → 외부 브라우저(크롬·인터넷)로 열어서 저장 ── */
+  function extUrlWithState() {
+    var c = encodeExtState();
+    return c ? (CARD_EXT_URL + '&c=' + c) : CARD_EXT_URL;
+  }
+  function extIntentUrl() {
+    /* intent://doyulfather.github.io/card/?v=20261227d&c=...#Intent;scheme=https;S.browser_fallback_url=...;end */
+    var u = extUrlWithState();
+    var noScheme = u.replace(/^https:\/\//, '');
+    return 'intent://' + noScheme + '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+  }
+  function openInExtBrowser() {
+    if (isAndroid()) {
+      /* 안드로이드: 크롬·삼성 인터넷 등 기본/선택 브라우저로 바로 열기 */
+      try { window.location.href = extIntentUrl(); } catch (e) {}
+      return;
+    }
+    /* iOS 등 intent를 못 쓰는 인앱: 주소를 복사해 외부 브라우저에서 열도록 안내 */
+    Promise.resolve(copyText(extUrlWithState())).then(function (ok) {
+      showToast(ok
+        ? '주소를 복사했어요! 오른쪽 위 ⋮ → ‘다른 브라우저로 열기’를 누르거나, 크롬·사파리 주소창에 붙여넣어 열어 주세요.'
+        : '오른쪽 위 ⋮ → ‘다른 브라우저로 열기’를 눌러 주세요.', 4200);
+    });
   }
 
   function doSave() {
@@ -734,15 +800,22 @@
       var name = jpgName();
       var jpgData = baseCanvas.toDataURL('image/jpeg', JPEG_Q);
       var touch = isTouchDevice();
-      window.__lastSaveInfo = { name: name, type: blob.type, bytes: blob.size, w: cfg.w, h: cfg.h, touch: touch };
+      var inApp = isInAppBrowser();
+      window.__lastSaveInfo = { name: name, type: blob.type, bytes: blob.size, w: cfg.w, h: cfg.h, touch: touch, inApp: inApp, download: !inApp };
+      if (inApp) {
+        /* 카톡·인스타 등 인앱: downloadBlob(a.download)을 절대 호출하지 않는다.
+           → "지원하지 않는 파일 형식입니다." 오류 원천 차단. 곧바로 저장 모달(data: JPG + 외부 브라우저 열기 버튼) */
+        openModal(jpgData, 'jpg', true);
+        return;
+      }
       if (!touch) {
         downloadBlob(blob, name);
         showToast('카드 저장 완료! 🎉 ' + cfg.label + ' ' + cfg.w + '×' + cfg.h + (nm ? ' · "' + nm + '" 이름 넣은 ' : ' · ') + '맞춤 노래도 아래에서 볼 수 있어요.', 4200);
         return;
       }
-      /* 모바일: 다운로드(안드로이드 크롬 등)를 먼저 시도하되, 막혀도 오류 없이 JPG 저장 모달(data: URL)을 띄운다 */
+      /* 모바일(크롬·삼성 인터넷·사파리): 다운로드(안드로이드 크롬 등)를 먼저 시도하되, 막혀도 오류 없이 JPG 저장 모달(data: URL)을 띄운다 */
       try { downloadBlob(blob, name); } catch (e) {}
-      openModal(jpgData, 'jpg');
+      openModal(jpgData, 'jpg', false);
       showToast('고화질 JPG 카드 완성! 🎉 ' + cfg.label + ' ' + cfg.w + '×' + cfg.h + ' · 아래 안내창에서 길게 눌러 사진 저장을 눌러 주세요.', 4200);
     });
   }
@@ -754,6 +827,15 @@
       openModal(baseCanvas.toDataURL('image/jpeg', JPEG_Q), 'jpg');
     });
   });
+
+  if (modalOpenExt) modalOpenExt.addEventListener('click', openInExtBrowser);
+  if (modalCopyUrl) {
+    modalCopyUrl.addEventListener('click', function () {
+      Promise.resolve(copyText(extUrlWithState())).then(function (ok) {
+        showToast(ok ? '주소를 복사했어요! 크롬·인터넷 주소창에 붙여넣어 열어 주세요.' : '주소를 복사하지 못했어요. 오른쪽 위 ⋮ → ‘다른 브라우저로 열기’를 눌러 주세요.', 3600);
+      });
+    });
+  }
 
   /* ── 12. 움직이는 GIF 저장 (gifenc · 100% 브라우저 로컬) ── */
 
@@ -841,10 +923,16 @@
       var ms = Math.round(performance.now() - t0);
       var info = { bytes: res.blob.size, kb: Math.round(res.blob.size / 1024), frames: res.frames, ms: ms, w: res.w, h: res.h, delayMs: res.delayMs, effect: state.effect, size: state.size };
       window.__lastGifInfo = info;
-      var url = downloadBlob(res.blob, gifName());
       setGifProgress(100);
-      showToast('움직이는 카드 완성! ✨ ' + info.kb.toLocaleString() + 'KB · ' + res.frames + '프레임 · 3초 루프 GIF', 4600);
-      if (isTouchDevice()) openModal(url, 'gif');
+      if (isInAppBrowser()) {
+        /* 카톡·인스타 등 인앱: downloadBlob(a.download) 금지 → 다운로드 시도 없이 미리보기 URL만 만들어 모달로 */
+        var inAppUrl = URL.createObjectURL(res.blob);
+        openModal(inAppUrl, 'gif', true);
+      } else {
+        var url = downloadBlob(res.blob, gifName());
+        showToast('움직이는 카드 완성! ✨ ' + info.kb.toLocaleString() + 'KB · ' + res.frames + '프레임 · 3초 루프 GIF', 4600);
+        if (isTouchDevice()) openModal(url, 'gif', false);
+      }
     }).catch(function (err) {
       showToast('GIF를 만들지 못했어요. 잠시 후 다시 눌러 주세요. (' + (err && err.message ? err.message : '오류') + ')', 3600);
     }).then(function () {
@@ -1143,6 +1231,52 @@
 
   /* ── 16. 초기화 ────────────────────────────────────── */
 
+  /* 카톡 인앱 → 크롬·인터넷으로 열 때 ?c= 로 카드 설정(상황·관계·배경·문구·이름·크기·효과)을 이어받는다.
+     (내 사진은 기기 로컬이라 넘어가지 않음) */
+  function encodeExtState() {
+    try {
+      var payload = {
+        v: 1, s: state.situation, r: state.relation, t: state.theme, f: state.font,
+        to: state.recipient, fr: state.sender, b: state.body, z: state.size, e: state.effect
+      };
+      var json = JSON.stringify(payload);
+      return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) { return ''; }
+  }
+
+  function decodeExtState(str) {
+    try {
+      var b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    } catch (e) { return null; }
+  }
+
+  function restoreFromUrl() {
+    try {
+      if (!window.URLSearchParams) return false;
+      var c = new URLSearchParams(window.location.search).get('c');
+      if (!c) return false;
+      var p = decodeExtState(c);
+      if (!p || typeof p !== 'object') return false;
+      var has = function (list, id) {
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) return true;
+        return false;
+      };
+      var ok = false;
+      if (p.s && has(SITUATIONS, p.s)) { state.situation = p.s; ok = true; }
+      if (p.r && has(RELATIONS, p.r)) state.relation = p.r;
+      if (p.t && p.t !== 'photo' && has(THEMES, p.t)) { state.theme = p.t; state.themeManual = true; }
+      if (p.f === 'sans' || p.f === 'serif') state.font = p.f;
+      if (typeof p.to === 'string' && p.to.length <= 20) state.recipient = p.to;
+      if (typeof p.fr === 'string' && p.fr.length <= 20) state.sender = p.fr;
+      if (typeof p.b === 'string' && p.b.trim() && p.b.length <= 400) state.body = p.b;
+      if (p.z && SIZES[p.z]) state.size = p.z;
+      if (p.e && D.EFFECTS && has(D.EFFECTS, p.e)) state.effect = p.e;
+      return ok;
+    } catch (e) { return false; }
+  }
+
   function preloadRest() {
     /* 첫 화면이 뜬 뒤 나머지 배경 그림을 조용히 미리 받아 둠 (로컬 파일) */
     THEMES.forEach(function (th) {
@@ -1151,6 +1285,11 @@
   }
 
   function init() {
+    var restored = restoreFromUrl();   /* ?c= 로 넘어온 카드 설정 이어받기 */
+    if (restored) {
+      recipientEl.value = state.recipient;
+      senderEl.value = state.sender;
+    }
     syncPressed(tabsEl, 'data-situation', state.situation);
     syncPressed(relationsEl, 'data-relation', state.relation);
     syncPressed(sizeSeg, 'data-size', state.size);
@@ -1159,6 +1298,7 @@
     syncFontButtons();
     syncPhotoUI();
     syncTextarea();
+    gifBtn.classList.toggle('ready', state.effect !== 'none');
     updateCTA();
     renderCard();               /* 폰트 준비 전 기본 폰트로 즉시 1차 렌더 */
     refreshCard();              /* 폰트 로드 완료 후 다시 렌더 */
@@ -1166,6 +1306,7 @@
       try { document.fonts.addEventListener('loadingdone', function () { scheduleRender(10); }); } catch (e) {}
     }
     setTimeout(preloadRest, 1200);
+    if (restored) showToast('카톡에서 고른 카드 설정을 그대로 불러왔어요! 이제 ‘📥 고화질 이미지 저장 (JPG)’을 눌러 주세요.', 4200);
   }
 
   /* 테스트·디버그용 (화면에는 영향 없음) */
@@ -1175,7 +1316,11 @@
     getThemeImage: getThemeImage,
     renderNow: function () { return refreshCard(); },
     renderSync: renderCard,
-    getLastGif: function () { return window.__lastGifInfo || null; }
+    getLastGif: function () { return window.__lastGifInfo || null; },
+    isKakaoInApp: isKakaoInApp,
+    isInAppBrowser: isInAppBrowser,
+    extUrlWithState: extUrlWithState,
+    extIntentUrl: extIntentUrl
   };
 
   if (document.readyState === 'loading') {
