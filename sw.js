@@ -1,7 +1,7 @@
 /* 도율파더 DoyulFather 통합 허브 서비스워커
    — 원칙: network-first (캐시 고정 금지). 온라인이면 항상 네트워크가 최신 버전을 보여 주고,
      캐시는 오프라인일 때만 꺼내 쓰는 임시 백업이다. */
-var CACHE_NAME = 'doyulfather-hub-20261227f';
+var CACHE_NAME = 'doyulfather-hub-20261228a';
 
 self.addEventListener('install', function (event) {
   event.waitUntil(self.skipWaiting());
