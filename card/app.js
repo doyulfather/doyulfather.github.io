@@ -19,10 +19,9 @@
   var SERIF = '"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR","Apple SD Gothic Neo",serif';
 
   var CARD_URL = 'https://doyulfather.github.io/card/';
-  var CARD_EXT_URL = CARD_URL + '?v=20261227d';   /* 카톡 인앱 → 크롬·인터넷 등 외부 브라우저로 열 때 */
+  var CARD_EXT_URL = CARD_URL + '?v=20261228b';   /* 카톡 인앱 → 크롬·인터넷 등 외부 브라우저로 열 때 */
   var JPEG_Q = 0.92;   /* 정지 이미지(JPG) 저장 화질 */
   var KMONG_SONG = 'https://kmong.com/gig/967505';
-  var KMONG_SHORTS = 'https://kmong.com/gig/977071';
   var OX_GAME = 'https://doyulfather.github.io/bible-speed-ox/';
   var YT_1HOUR = 'https://youtu.be/E7a8UXGFWtA';
 
@@ -771,7 +770,7 @@
     return c ? (CARD_EXT_URL + '&c=' + c) : CARD_EXT_URL;
   }
   function extIntentUrl() {
-    /* intent://doyulfather.github.io/card/?v=20261227d&c=...#Intent;scheme=https;S.browser_fallback_url=...;end */
+    /* intent://doyulfather.github.io/card/?v=20261228b&c=...#Intent;scheme=https;S.browser_fallback_url=...;end */
     var u = extUrlWithState();
     var noScheme = u.replace(/^https:\/\//, '');
     return 'intent://' + noScheme + '#Intent;scheme=https;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
