@@ -9,10 +9,9 @@
 
   /* ── 0. 설정 상수 ─────────────────────────────────── */
 
-  /* ★ 크몽 「맞춤 서명」 상품 판매 URL.
-     상품 승인 후 이 주소 한 줄만 바꾸면 페이지의 CTA 버튼이 바로 교체됩니다.
-     (승인 전에는 없는 번호를 만들지 않고 공식 링크 허브로 안전하게 연결) */
-  var KMONG_SIGN_URL = 'https://doyulfather.github.io/';
+  /* ★ 크몽 「맞춤 서명」 상품 판매 URL — 2026-12-28 승인(#995313) 반영.
+     이 주소 한 줄만 바꾸면 페이지의 CTA 버튼이 바로 교체됩니다. */
+  var KMONG_SIGN_URL = 'https://kmong.com/gig/995313';
 
   var WATERMARK = 'doyulfather.github.io/sign';
   var PREVIEW_W = 1200, PREVIEW_H = 420;   /* 미리보기·무료 저장 PNG (1200px) */
