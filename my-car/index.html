@@ -208,7 +208,7 @@ input[type=date].field{padding:0 12px;line-height:50px}
 .step{display:flex;align-items:flex-start;gap:10px;font-size:16px;line-height:1.5}
 .step-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 .url-box{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:6px 6px 6px 14px;margin-top:10px}
-.url-box span{flex:1;min-width:0;font-size:13px;color:var(--navy);overflow-wrap:anywhere;font-weight:600}
+.url-box span{flex:1;min-width:0;font-size:13px;color:var(--navy);overflow-wrap:anywhere;font-weight:600;user-select:text;-webkit-user-select:text}
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);z-index:60;background:var(--navy);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:999px;box-shadow:var(--shadow);max-width:calc(100vw - 32px);text-align:center;line-height:1.4}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1032,17 +1032,30 @@ input[type=date].field{padding:0 12px;line-height:50px}
       navigator.clipboard.writeText(APP_URL).then(done).catch(fallbackCopy);
     } else fallbackCopy();
     function fallbackCopy() {
+      var copied = false;
       try {
         var ta = document.createElement('textarea');
         ta.value = APP_URL;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        copied = document.execCommand('copy');
         ta.remove();
-        done();
-      } catch (e) { toast('주소: ' + APP_URL); }
+      } catch (e) { copied = false; }
+      if (copied) { done(); return; }
+      try {
+        var span = document.querySelector('.url-box span');
+        if (span) {
+          var r = document.createRange();
+          r.selectNodeContents(span);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(r);
+        }
+      } catch (e) {}
+      toast('주소를 길게 눌러 복사해 주세요');
     }
   }
 
